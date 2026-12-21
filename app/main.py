@@ -1,4 +1,4 @@
-"""FastAPI application exposing the /ingest upload endpoint and chunk inspection routes."""
+"""FastAPI application exposing ingestion, hybrid indexing, and RBAC RAG query endpoints."""
 
 from __future__ import annotations
 
@@ -10,12 +10,21 @@ from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile, statu
 from pydantic import BaseModel, Field, model_validator
 
 from app import __version__
+from app.generator import AnswerGenerator
 from app.ingestion import (
     ingest_document,
     load_chunks_from_json,
     save_chunks_to_json,
 )
-from app.schemas import ChunkListResponse, HealthResponse, IngestResponse
+from app.retriever import HybridRetriever, create_embedding_function
+from app.schemas import (
+    ChunkListResponse,
+    HealthResponse,
+    IndexResponse,
+    IngestResponse,
+    QueryRequest,
+    QueryResponse,
+)
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
@@ -48,9 +57,21 @@ class Settings(BaseModel):
 
     raw_data_dir: str = "data/raw"
     processed_chunks_file: str = "data/processed_chunks.json"
+    chroma_persist_dir: str = "data/chroma_db"
+    chroma_collection_name: str = "enterprise_chunks"
+
     chunk_size: int = Field(default=700, ge=100, le=4000)
     chunk_overlap: int = Field(default=120, ge=0, le=1000)
     max_file_size_mb: int = Field(default=25, ge=1, le=250)
+
+    embedding_provider: str = "default"
+    embedding_model: str = "text-embedding-3-small"
+    rrf_candidate_k: int = Field(default=10, ge=1, le=50)
+    rrf_k: int = Field(default=60, ge=1, le=500)
+
+    openai_api_key: str = ""
+    llm_base_url: str = ""
+    llm_model: str = "gpt-4o-mini"
 
     @classmethod
     def from_env(cls, dotenv_path: Path | None = None) -> Settings:
@@ -71,9 +92,18 @@ class Settings(BaseModel):
             log_level=get_str("LOG_LEVEL", "INFO"),
             raw_data_dir=get_str("RAW_DATA_DIR", "data/raw"),
             processed_chunks_file=get_str("PROCESSED_CHUNKS_FILE", "data/processed_chunks.json"),
+            chroma_persist_dir=get_str("CHROMA_PERSIST_DIR", "data/chroma_db"),
+            chroma_collection_name=get_str("CHROMA_COLLECTION_NAME", "enterprise_chunks"),
             chunk_size=get_int("CHUNK_SIZE", 700),
             chunk_overlap=get_int("CHUNK_OVERLAP", 120),
             max_file_size_mb=get_int("MAX_FILE_SIZE_MB", 25),
+            embedding_provider=get_str("EMBEDDING_PROVIDER", "default"),
+            embedding_model=get_str("EMBEDDING_MODEL", "text-embedding-3-small"),
+            rrf_candidate_k=get_int("RRF_CANDIDATE_K", 10),
+            rrf_k=get_int("RRF_K", 60),
+            openai_api_key=get_str("OPENAI_API_KEY", ""),
+            llm_base_url=get_str("LLM_BASE_URL", ""),
+            llm_model=get_str("LLM_MODEL", "gpt-4o-mini"),
         )
 
     def resolve_path(self, raw_path: str) -> Path:
@@ -82,13 +112,17 @@ class Settings(BaseModel):
         return path if path.is_absolute() else (PROJECT_ROOT / path).resolve()
 
     @model_validator(mode="after")
-    def validate_chunk_settings(self) -> Settings:
+    def validate_settings(self) -> Settings:
         if self.chunk_overlap >= self.chunk_size:
             raise ValueError("CHUNK_OVERLAP must be strictly smaller than CHUNK_SIZE.")
         return self
 
 
-def create_app(custom_settings: Settings | None = None) -> FastAPI:
+def create_app(
+    custom_settings: Settings | None = None,
+    custom_retriever: HybridRetriever | None = None,
+    custom_generator: AnswerGenerator | None = None,
+) -> FastAPI:
     """Create and configure the FastAPI application instance."""
     settings = custom_settings or Settings.from_env()
     logging.basicConfig(
@@ -97,25 +131,50 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
     )
     logger = logging.getLogger("enterprise_rag_engine")
 
+    chunks_path = settings.resolve_path(settings.processed_chunks_file)
+    chroma_path = settings.resolve_path(settings.chroma_persist_dir)
+
+    retriever = custom_retriever or HybridRetriever(
+        chroma_persist_dir=chroma_path,
+        chunks_json_path=chunks_path,
+        collection_name=settings.chroma_collection_name,
+        embedding_function=create_embedding_function(
+            provider=settings.embedding_provider,
+            openai_api_key=settings.openai_api_key or None,
+            embedding_model=settings.embedding_model,
+        ),
+        candidate_k=settings.rrf_candidate_k,
+        rrf_k=settings.rrf_k,
+    )
+    generator = custom_generator or AnswerGenerator(
+        api_key=settings.openai_api_key or None,
+        base_url=settings.llm_base_url or None,
+        model=settings.llm_model,
+    )
+
     application = FastAPI(
         title=settings.app_name,
         version=__version__,
         description=(
-            "Enterprise RAG ingestion service for parsing PDF (PyMuPDF) and Markdown uploads, "
-            "chunking with a sliding window, attaching RBAC metadata, and persisting chunks to JSON."
+            "Enterprise RAG engine featuring PDF/Markdown ingestion, BM25 + ChromaDB hybrid retrieval, "
+            "role-based access control (RBAC), and strictly cited answer generation."
         ),
     )
     application.state.settings = settings
+    application.state.retriever = retriever
+    application.state.generator = generator
 
     @application.get("/health", response_model=HealthResponse, tags=["System"])
     def healthcheck() -> HealthResponse:
-        chunks_path = settings.resolve_path(settings.processed_chunks_file)
         stored = load_chunks_from_json(chunks_path)
+        bm25_count, chroma_count = retriever.stats()
         return HealthResponse(
             app_name=settings.app_name,
             version=__version__,
             processed_chunks_file=str(chunks_path),
             chunks_stored=len(stored),
+            bm25_documents=bm25_count,
+            chroma_documents=chroma_count,
         )
 
     @application.post(
@@ -161,7 +220,6 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
                 detail=f"Failed to ingest '{filename}': {exc}",
             ) from exc
 
-        chunks_path = settings.resolve_path(settings.processed_chunks_file)
         save_chunks_to_json(chunks, output_path=chunks_path, replace_source_file=filename)
         logger.info("Ingested '%s' into %d chunks (dept=%s)", filename, len(chunks), department)
 
@@ -171,14 +229,13 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
             sample_chunk=chunks[0],
         )
 
-    @application.get("/chunks", response_model=ChunkListResponse, tags=["Chunks"])
+    @application.get("/chunks", response_model=ChunkListResponse, tags=["Ingestion"])
     def list_chunks(
         department: str | None = Query(default=None, description="Filter by department."),
         role: str | None = Query(default=None, description="Filter by RBAC role."),
         source_file: str | None = Query(default=None, description="Filter by source filename."),
     ) -> ChunkListResponse:
         """Inspect processed chunks stored in data/processed_chunks.json with optional RBAC filters."""
-        chunks_path = settings.resolve_path(settings.processed_chunks_file)
         chunks = load_chunks_from_json(chunks_path)
 
         if department:
@@ -191,6 +248,62 @@ def create_app(custom_settings: Settings | None = None) -> FastAPI:
             chunks = [c for c in chunks if "all" in c.allowed_roles or role_norm in c.allowed_roles]
 
         return ChunkListResponse(total_chunks=len(chunks), chunks=chunks)
+
+    @application.post(
+        "/index",
+        response_model=IndexResponse,
+        status_code=status.HTTP_200_OK,
+        tags=["Retrieval"],
+    )
+    def build_indexes() -> IndexResponse:
+        """Load processed chunks from JSON and build BM25 + ChromaDB vector indexes."""
+        try:
+            bm25_count, chroma_count = retriever.index_from_json()
+        except ValueError as exc:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=str(exc),
+            ) from exc
+
+        return IndexResponse(
+            chunks_indexed=bm25_count,
+            bm25_documents=bm25_count,
+            chroma_documents=chroma_count,
+            chroma_persist_dir=str(chroma_path),
+        )
+
+    @application.post(
+        "/query",
+        response_model=QueryResponse,
+        status_code=status.HTTP_200_OK,
+        tags=["Retrieval"],
+    )
+    def query_rag(request: QueryRequest) -> QueryResponse:
+        """Run RBAC-filtered hybrid BM25 + ChromaDB retrieval and return a cited answer."""
+        bm25_count, chroma_count = retriever.stats()
+        if bm25_count == 0 and chroma_count == 0:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Retrieval indexes are empty. Call POST /index after ingesting documents.",
+            )
+
+        try:
+            retrieved = retriever.search(
+                question=request.question,
+                user_role=request.user_role,
+                top_k=request.top_k,
+            )
+        except ValueError as exc:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=str(exc),
+            ) from exc
+
+        return generator.generate(
+            question=request.question,
+            user_role=request.user_role,
+            results=retrieved,
+        )
 
     return application
 

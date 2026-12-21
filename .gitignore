@@ -9,7 +9,8 @@ ENV/
 .env.*
 !.env.example
 
-# Python caches & build artifacts
+# Local vector store & caches
+data/chroma_db/
 __pycache__/
 *.py[cod]
 *$py.class

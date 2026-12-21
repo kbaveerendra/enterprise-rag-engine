@@ -1,6 +1,6 @@
 # Enterprise RAG Engine
 
-A FastAPI-based document ingestion service that extracts text from PDF (`PyMuPDF` / `fitz`) and Markdown uploads, cleans formatting noise, splits text using a sliding-window character chunker, attaches RBAC metadata, and persists chunks to `data/processed_chunks.json`.
+A FastAPI-based Enterprise RAG engine featuring PDF (`PyMuPDF`) and Markdown ingestion, sliding-window chunking, hybrid search (`BM25` + `ChromaDB` with Reciprocal Rank Fusion), Role-Based Access Control (RBAC), and strictly cited answer generation.
 
 ## Project Structure
 
@@ -8,9 +8,11 @@ A FastAPI-based document ingestion service that extracts text from PDF (`PyMuPDF
 enterprise_rag_engine/
 ├── app/
 │   ├── __init__.py
-│   ├── main.py              # FastAPI app, /ingest upload endpoint & /chunks route
+│   ├── main.py              # FastAPI app, /ingest, /chunks, /index, and /query endpoints
 │   ├── ingestion.py         # PyMuPDF/Markdown parsing, cleaning & sliding-window chunker
-│   └── schemas.py           # Pydantic DocumentChunk & API response models
+│   ├── schemas.py           # DocumentChunk, QueryRequest, Citation, QueryResponse & API models
+│   ├── retriever.py         # BM25 + ChromaDB hybrid search + RBAC filtering
+│   └── generator.py         # Strict citation LLM prompt & grounded answer generator
 ├── data/
 │   └── raw/                 # Sample HR, Engineering, Finance, and Legal PDF/MD files
 ├── requirements.txt
@@ -18,31 +20,18 @@ enterprise_rag_engine/
 └── README.md
 ```
 
-## Schema (`DocumentChunk`)
-
-Every chunk written to `data/processed_chunks.json` conforms to:
-
-```json
-{
-  "chunk_id": "hr-leave-policy-f4517bb8-chunk-0000",
-  "source_file": "hr_leave_policy.pdf",
-  "page_number": 1,
-  "department": "hr",
-  "allowed_roles": ["all"],
-  "text": "..."
-}
-```
-
 ## Quickstart
+
+> **Python Version Note:** Modern `chromadb` (`>=0.6`) depends on `onnxruntime`, which provides prebuilt wheels for **Python 3.11–3.14** (not yet Python 3.15). Create your virtual environment with Python 3.12 or 3.13 (for example, `uv venv --python 3.13 venv`).
 
 ### 1. Create a virtual environment and install dependencies
 
 ```bash
-python -m venv .venv
+uv venv --python 3.13 venv
 # Linux/macOS:
-source .venv/bin/activate
+source venv/bin/activate
 # Windows PowerShell:
-.\.venv\Scripts\Activate.ps1
+.\venv\Scripts\Activate.ps1
 
 pip install -r requirements.txt
 ```
@@ -52,6 +41,8 @@ pip install -r requirements.txt
 ```bash
 cp .env.example .env
 ```
+
+Optional: set `OPENAI_API_KEY` in `.env` to enable OpenAI chat completions for `/query`. When left blank, `generator.py` uses a deterministic extractive fallback that preserves strict `[1]`, `[2]` inline citations.
 
 ### 3. Run the FastAPI server
 
@@ -63,15 +54,15 @@ Interactive Swagger docs are available at `http://localhost:8000/docs`.
 
 ## API Usage
 
-### Health Check
+### 1. Health Check (`GET /health`)
 
 ```bash
 curl http://localhost:8000/health
 ```
 
-### Ingest Documents (`POST /ingest`)
+### 2. Ingest Documents (`POST /ingest`)
 
-Upload a PDF or Markdown file along with `department` and comma-separated `allowed_roles` form fields. Processed chunks are upserted by `source_file` into `data/processed_chunks.json`.
+Upload PDF or Markdown files with `department` and comma-separated `allowed_roles` form fields. Processed chunks are upserted by `source_file` into `data/processed_chunks.json`.
 
 ```bash
 # HR Policy (accessible to all roles)
@@ -93,31 +84,55 @@ curl -X POST http://localhost:8000/ingest \
   -F "allowed_roles=finance,admin"
 ```
 
-Example response:
+### 3. Build Hybrid Indexes (`POST /index`)
+
+Load `data/processed_chunks.json` into both `BM25Okapi` and `ChromaDB` (`data/chroma_db`):
+
+```bash
+curl -X POST http://localhost:8000/index
+```
+
+### 4. Query with RBAC & Citations (`POST /query`)
+
+```bash
+# Engineering role can retrieve engineering runbook + universal HR policy
+curl -X POST http://localhost:8000/query \
+  -H "Content-Type: application/json" \
+  -d '{
+    "question": "How do we perform an emergency Kubernetes rollback?",
+    "user_role": "engineering",
+    "top_k": 4
+  }'
+
+# Finance role can retrieve Q4 budget details with page citations
+curl -X POST http://localhost:8000/query \
+  -H "Content-Type: application/json" \
+  -d '{
+    "question": "What is the total Q4 operating budget and CapEx approval threshold?",
+    "user_role": "finance",
+    "top_k": 4
+  }'
+```
+
+Example `QueryResponse`:
 
 ```json
 {
-  "file": "hr_leave_policy.pdf",
-  "chunks_created": 12,
-  "sample_chunk": {
-    "chunk_id": "hr-leave-policy-f4517bb8-chunk-0000",
-    "source_file": "hr_leave_policy.pdf",
-    "page_number": 1,
-    "department": "hr",
-    "allowed_roles": ["all"],
-    "text": "..."
-  }
+  "answer": "...",
+  "citations": [
+    {
+      "chunk_id": "finance-q4-budget-3eafd182-chunk-0000",
+      "source_file": "finance_q4_budget.pdf",
+      "page_number": 1,
+      "score": 0.032787
+    }
+  ]
 }
 ```
 
 ### Inspect Stored Chunks (`GET /chunks`)
 
 ```bash
-# List all chunks in data/processed_chunks.json
-curl http://localhost:8000/chunks
-
-# Filter by department or RBAC role
-curl "http://localhost:8000/chunks?department=finance"
 curl "http://localhost:8000/chunks?role=engineering"
 ```
 
@@ -132,13 +147,12 @@ curl "http://localhost:8000/chunks?role=engineering"
 | `LOG_LEVEL` | `INFO` | Application logging level |
 | `RAW_DATA_DIR` | `data/raw` | Directory holding sample raw files |
 | `PROCESSED_CHUNKS_FILE` | `data/processed_chunks.json` | JSON output path for processed chunks |
+| `CHROMA_PERSIST_DIR` | `data/chroma_db` | Persistent ChromaDB storage directory |
+| `CHROMA_COLLECTION_NAME` | `enterprise_chunks` | ChromaDB collection name |
+| `EMBEDDING_PROVIDER` | `default` | `default` (local `all-MiniLM-L6-v2` ONNX) or `openai` |
+| `EMBEDDING_MODEL` | `text-embedding-3-small` | OpenAI embedding model when `EMBEDDING_PROVIDER=openai` |
+| `RRF_CANDIDATE_K` | `10` | Top permitted chunks fetched per leg (BM25 and ChromaDB) |
+| `RRF_K` | `60` | Reciprocal Rank Fusion constant (`1/(k+rank_bm25) + 1/(k+rank_vec)`) |
 | `CHUNK_SIZE` | `700` | Sliding-window target maximum characters per chunk |
 | `CHUNK_OVERLAP` | `120` | Character overlap between consecutive chunks |
 | `MAX_FILE_SIZE_MB` | `25` | Maximum allowed upload size in MB |
-
-## Sample Dataset (`data/raw/`)
-
-- `hr_leave_policy.pdf` — Multi-page HR leave policy with accrual & holiday tables (`department: hr`, `allowed_roles: ["all"]`)
-- `engineering_runbook.md` — Production engineering runbook with SLO tables & rollback commands (`department: engineering`, `allowed_roles: ["engineering", "admin"]`)
-- `finance_q4_budget.pdf` — Multi-page FY2026 Q4 budget & CapEx allocation tables (`department: finance`, `allowed_roles: ["finance", "admin"]`)
-- `legal_compliance_and_audit_policy.md` — Data classification & regulatory breach notification SLAs (`department: legal`, `allowed_roles: ["legal", "security", "admin"]`)
