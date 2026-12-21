@@ -1,0 +1,924 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Length 10620 >>
+stream
+BT
+/F2 14 Tf
+50.0 742.0 Td
+(FY2026 Q4 OPERATING BUDGET AND CAPITAL ALLOCATION PLAN) Tj
+ET
+BT
+/F1 9 Tf
+50.0 725.0 Td
+(Doc ID: FIN-BUD-2026-Q4 | Department: finance | Allowed Roles: finance, admin | Confidential) Tj
+ET
+0.6 w 0.25 0.25 0.25 RG 50 717.0 m 562 717.0 l S 0 0 0 RG
+BT
+/F2 11.5 Tf
+50.0 695.0 Td
+(1. Executive Financial Summary) Tj
+ET
+BT
+/F1 9.5 Tf
+50.0 679.0 Td
+(This financial planning report details Q4 FY2026 operating expenditure \(OpEx\) envelopes, capital) Tj
+ET
+BT
+/F1 9.5 Tf
+50.0 666.0 Td
+(expenditure \(CapEx\) hardware and AI compute commitments, cloud unit-cost variances, and vendor) Tj
+ET
+BT
+/F1 9.5 Tf
+50.0 653.0 Td
+(approval thresholds. Access is strictly limited to Finance and Admin RBAC roles.) Tj
+ET
+BT
+/F1 9.5 Tf
+60.0 636.0 Td
+(- Total Q4 Operating Budget stands at $18.40M, representing a 4.2% quarter-over-quarter) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 623.0 Td
+(increase driven primarily by GPU inference capacity expansion and enterprise customer) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 610.0 Td
+(onboarding.) Tj
+ET
+BT
+/F1 9.5 Tf
+60.0 595.0 Td
+(- Target Gross Margin for Q4 is 78.5%, with cloud hosting and LLM token costs capped below) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 582.0 Td
+(11.8% of recognized ARR.) Tj
+ET
+BT
+/F1 9.5 Tf
+60.0 567.0 Td
+(- Unspent Q3 departmental travel and event budgets do not roll over automatically into Q4) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 554.0 Td
+(discretionary pools without FP&A written reallocation.) Tj
+ET
+BT
+/F2 11.5 Tf
+50.0 530.0 Td
+(2. Departmental Q4 Budget Allocation) Tj
+ET
+BT
+/F1 9.5 Tf
+50.0 514.0 Td
+(The table below breaks down approved Q4 spend across major cost centers, comparing Q4 plan) Tj
+ET
+BT
+/F1 9.5 Tf
+50.0 501.0 Td
+(against Q3 actuals and highlighting headcount and non-headcount allocations.) Tj
+ET
+0.92 0.94 0.97 rg 50 470.0 512 18 re f 0 0 0 rg
+0.5 w 0.6 0.6 0.6 RG 50 470.0 512 18 re S 0 0 0 RG
+BT
+/F2 8.5 Tf
+55.0 475.0 Td
+(Cost Center) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 165 470.0 m 165 488.0 l S 0 0 0 RG
+BT
+/F2 8.5 Tf
+170.0 475.0 Td
+(Q3 Actual) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 241 470.0 m 241 488.0 l S 0 0 0 RG
+BT
+/F2 8.5 Tf
+246.0 475.0 Td
+(Q4 Budget) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 321 470.0 m 321 488.0 l S 0 0 0 RG
+BT
+/F2 8.5 Tf
+326.0 475.0 Td
+(Payroll) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 397 470.0 m 397 488.0 l S 0 0 0 RG
+BT
+/F2 8.5 Tf
+402.0 475.0 Td
+(Non-Payroll) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 492 470.0 m 492 488.0 l S 0 0 0 RG
+BT
+/F2 8.5 Tf
+497.0 475.0 Td
+(QoQ Delta) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 50 452.0 512 18 re S 0 0 0 RG
+BT
+/F1 8.5 Tf
+55.0 457.0 Td
+(Engineering & AI) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 165 452.0 m 165 470.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+170.0 457.0 Td
+($6.45M) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 241 452.0 m 241 470.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+246.0 457.0 Td
+($7.10M) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 321 452.0 m 321 470.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+326.0 457.0 Td
+($4.65M) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 397 452.0 m 397 470.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+402.0 457.0 Td
+($2.45M) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 492 452.0 m 492 470.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+497.0 457.0 Td
+(+10.1%) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 50 434.0 512 18 re S 0 0 0 RG
+BT
+/F1 8.5 Tf
+55.0 439.0 Td
+(Cloud & Infra) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 165 434.0 m 165 452.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+170.0 439.0 Td
+($2.80M) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 241 434.0 m 241 452.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+246.0 439.0 Td
+($3.15M) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 321 434.0 m 321 452.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+326.0 439.0 Td
+($0.95M) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 397 434.0 m 397 452.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+402.0 439.0 Td
+($2.20M) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 492 434.0 m 492 452.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+497.0 439.0 Td
+(+12.5%) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 50 416.0 512 18 re S 0 0 0 RG
+BT
+/F1 8.5 Tf
+55.0 421.0 Td
+(Sales & GTM) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 165 416.0 m 165 434.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+170.0 421.0 Td
+($4.20M) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 241 416.0 m 241 434.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+246.0 421.0 Td
+($4.35M) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 321 416.0 m 321 434.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+326.0 421.0 Td
+($3.10M) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 397 416.0 m 397 434.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+402.0 421.0 Td
+($1.25M) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 492 416.0 m 492 434.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+497.0 421.0 Td
+(+3.6%) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 50 398.0 512 18 re S 0 0 0 RG
+BT
+/F1 8.5 Tf
+55.0 403.0 Td
+(People & HR) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 165 398.0 m 165 416.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+170.0 403.0 Td
+($1.55M) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 241 398.0 m 241 416.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+246.0 403.0 Td
+($1.60M) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 321 398.0 m 321 416.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+326.0 403.0 Td
+($1.05M) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 397 398.0 m 397 416.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+402.0 403.0 Td
+($0.55M) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 492 398.0 m 492 416.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+497.0 403.0 Td
+(+3.2%) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 50 380.0 512 18 re S 0 0 0 RG
+BT
+/F1 8.5 Tf
+55.0 385.0 Td
+(Finance & Legal) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 165 380.0 m 165 398.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+170.0 385.0 Td
+($1.35M) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 241 380.0 m 241 398.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+246.0 385.0 Td
+($1.40M) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 321 380.0 m 321 398.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+326.0 385.0 Td
+($0.98M) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 397 380.0 m 397 398.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+402.0 385.0 Td
+($0.42M) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 492 380.0 m 492 398.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+497.0 385.0 Td
+(+3.7%) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 50 362.0 512 18 re S 0 0 0 RG
+BT
+/F1 8.5 Tf
+55.0 367.0 Td
+(Exec & Facilities) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 165 362.0 m 165 380.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+170.0 367.0 Td
+($0.78M) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 241 362.0 m 241 380.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+246.0 367.0 Td
+($0.80M) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 321 362.0 m 321 380.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+326.0 367.0 Td
+($0.42M) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 397 362.0 m 397 380.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+402.0 367.0 Td
+($0.38M) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 492 362.0 m 492 380.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+497.0 367.0 Td
+(+2.6%) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 50 344.0 512 18 re S 0 0 0 RG
+BT
+/F1 8.5 Tf
+55.0 349.0 Td
+(TOTAL Q4 PLAN) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 165 344.0 m 165 362.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+170.0 349.0 Td
+($17.13M) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 241 344.0 m 241 362.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+246.0 349.0 Td
+($18.40M) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 321 344.0 m 321 362.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+326.0 349.0 Td
+($11.15M) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 397 344.0 m 397 362.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+402.0 349.0 Td
+($7.25M) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 492 344.0 m 492 362.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+497.0 349.0 Td
+(+7.4%) Tj
+ET
+BT
+/F2 10.2 Tf
+50.0 328.0 Td
+(2.1 Cloud Compute and LLM Inference Cost Controls) Tj
+ET
+BT
+/F1 9.5 Tf
+60.0 314.0 Td
+(- GPU Reservation Policy: 70% of baseline vector-indexing and embedding workloads must) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 301.0 Td
+(execute on 1-year reserved instances; spot/on-demand overflow requires weekly FinOps) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 288.0 Td
+(review.) Tj
+ET
+BT
+/F1 9.5 Tf
+60.0 273.0 Td
+(- Token Budget Guardrails: Automated rate alerts trigger at 75% and 90% of monthly) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 260.0 Td
+(external model API ceilings \($420K/month Q4 cap\).) Tj
+ET
+BT
+/F1 9.5 Tf
+60.0 245.0 Td
+(- Storage Lifecycle: Raw ingestion blobs older than 90 days transition automatically to) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 232.0 Td
+(Glacier Instant Retrieval to save an estimated $38K/quarter.) Tj
+ET
+BT
+/F2 11.5 Tf
+50.0 208.0 Td
+(3. Capital Expenditure \(CapEx\) and Procurement Controls) Tj
+ET
+BT
+/F1 9.5 Tf
+50.0 192.0 Td
+(Capitalized software, security compliance tooling, and multi-year vendor commitments follow) Tj
+ET
+BT
+/F1 9.5 Tf
+50.0 179.0 Td
+(tiered approval thresholds enforced inside Coupa prior to PO issuance.) Tj
+ET
+0.92 0.94 0.97 rg 50 148.0 512 18 re f 0 0 0 rg
+0.5 w 0.6 0.6 0.6 RG 50 148.0 512 18 re S 0 0 0 RG
+BT
+/F2 8.5 Tf
+55.0 153.0 Td
+(Contract ACV) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 155 148.0 m 155 166.0 l S 0 0 0 RG
+BT
+/F2 8.5 Tf
+160.0 153.0 Td
+(Budget Owner) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 253 148.0 m 253 166.0 l S 0 0 0 RG
+BT
+/F2 8.5 Tf
+258.0 153.0 Td
+(Finance Sign-Off) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 357 148.0 m 357 166.0 l S 0 0 0 RG
+BT
+/F2 8.5 Tf
+362.0 153.0 Td
+(Security / Legal) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 462 148.0 m 462 166.0 l S 0 0 0 RG
+BT
+/F2 8.5 Tf
+467.0 153.0 Td
+(SLA Window) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 50 130.0 512 18 re S 0 0 0 RG
+BT
+/F1 8.5 Tf
+55.0 135.0 Td
+(Up to $5,000) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 155 130.0 m 155 148.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+160.0 135.0 Td
+(Cost Center Mgr) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 253 130.0 m 253 148.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+258.0 135.0 Td
+(Auto-check vs cap) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 357 130.0 m 357 148.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+362.0 135.0 Td
+(Standard terms) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 462 130.0 m 462 148.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+467.0 135.0 Td
+(2 business days) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 50 112.0 512 18 re S 0 0 0 RG
+BT
+/F1 8.5 Tf
+55.0 117.0 Td
+($5,001 - $25,000) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 155 112.0 m 155 130.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+160.0 117.0 Td
+(Department VP) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 253 112.0 m 253 130.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+258.0 117.0 Td
+(FP&A Partner) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 357 112.0 m 357 130.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+362.0 117.0 Td
+(DPA check) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 462 112.0 m 462 130.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+467.0 117.0 Td
+(4 business days) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 50 94.0 512 18 re S 0 0 0 RG
+BT
+/F1 8.5 Tf
+55.0 99.0 Td
+($25,001 - $100,000) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 155 94.0 m 155 112.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+160.0 99.0 Td
+(Exec Sponsor) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 253 94.0 m 253 112.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+258.0 99.0 Td
+(VP Finance + CFO) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 357 94.0 m 357 112.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+362.0 99.0 Td
+(SOC 2 + Legal) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 462 94.0 m 462 112.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+467.0 99.0 Td
+(7 business days) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 50 76.0 512 18 re S 0 0 0 RG
+BT
+/F1 8.5 Tf
+55.0 81.0 Td
+(Above $100,000) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 155 76.0 m 155 94.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+160.0 81.0 Td
+(Executive Comm.) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 253 76.0 m 253 94.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+258.0 81.0 Td
+(CFO + Board Audit) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 357 76.0 m 357 94.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+362.0 81.0 Td
+(Full RFP + InfoSec) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 462 76.0 m 462 94.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+467.0 81.0 Td
+(15 business days) Tj
+ET
+0.4 w 0.75 0.75 0.75 RG 50 46 m 562 46 l S 0 0 0 RG
+BT
+/F1 8 Tf
+50 34 Td
+(Acme Enterprise Finance | Department: finance | Allowed Roles: finance, admin | Page 1 of 2) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 5717 >>
+stream
+BT
+/F2 10.2 Tf
+50.0 742.0 Td
+(3.1 Variance Reporting and Year-End Close Schedule) Tj
+ET
+BT
+/F1 9.5 Tf
+60.0 728.0 Td
+(- Monthly Variance Reviews: Any cost center exceeding monthly budget by >5% or $25,000) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 715.0 Td
+(must submit a root-cause memo to FP&A by the 5th business day of the following month.) Tj
+ET
+BT
+/F1 9.5 Tf
+60.0 700.0 Td
+(- Q4 Purchase Order Freeze: Non-emergency SaaS and hardware POs for FY2026 close on) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 687.0 Td
+(December 11 at 5:00 PM ET; invoices received after December 23 require accrual sign-off.) Tj
+ET
+BT
+/F1 9.5 Tf
+60.0 672.0 Td
+(- Expense Substantiation: All employee T&E reimbursements for Q4 must be submitted in) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 659.0 Td
+(Navan by January 6, 2027 to be booked in FY2026 accruals.) Tj
+ET
+BT
+/F2 11.5 Tf
+50.0 635.0 Td
+(4. Treasury, FX Hedging, and Q4 Close Milestones) Tj
+ET
+BT
+/F1 9.5 Tf
+50.0 619.0 Td
+(Corporate Treasury maintains 90-day cash flow buffers across primary operating accounts and) Tj
+ET
+BT
+/F1 9.5 Tf
+50.0 606.0 Td
+(executes rolling FX forwards covering 65% of EUR and GBP payroll obligations. External auditors) Tj
+ET
+BT
+/F1 9.5 Tf
+50.0 593.0 Td
+(will begin FY2026 SOX and revenue-recognition sampling on January 18, 2027.) Tj
+ET
+0.92 0.94 0.97 rg 50 562.0 512 18 re f 0 0 0 rg
+0.5 w 0.6 0.6 0.6 RG 50 562.0 512 18 re S 0 0 0 RG
+BT
+/F2 8.5 Tf
+55.0 567.0 Td
+(Close Milestone) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 158 562.0 m 158 580.0 l S 0 0 0 RG
+BT
+/F2 8.5 Tf
+163.0 567.0 Td
+(Target Date) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 244 562.0 m 244 580.0 l S 0 0 0 RG
+BT
+/F2 8.5 Tf
+249.0 567.0 Td
+(Owner) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 330 562.0 m 330 580.0 l S 0 0 0 RG
+BT
+/F2 8.5 Tf
+335.0 567.0 Td
+(Deliverable) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 458 562.0 m 458 580.0 l S 0 0 0 RG
+BT
+/F2 8.5 Tf
+463.0 567.0 Td
+(Audit Gate) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 50 544.0 512 18 re S 0 0 0 RG
+BT
+/F1 8.5 Tf
+55.0 549.0 Td
+(PO Cutoff Freeze) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 158 544.0 m 158 562.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+163.0 549.0 Td
+(Dec 11, 2026) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 244 544.0 m 244 562.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+249.0 549.0 Td
+(Procurement) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 330 544.0 m 330 562.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+335.0 549.0 Td
+(Closed Coupa queue) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 458 544.0 m 458 562.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+463.0 549.0 Td
+(VP Finance) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 50 526.0 512 18 re S 0 0 0 RG
+BT
+/F1 8.5 Tf
+55.0 531.0 Td
+(Accrual Submission) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 158 526.0 m 158 544.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+163.0 531.0 Td
+(Jan 4, 2027) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 244 526.0 m 244 544.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+249.0 531.0 Td
+(Dept VPs) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 330 526.0 m 330 544.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+335.0 531.0 Td
+(Unbilled vendor est.) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 458 526.0 m 458 544.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+463.0 531.0 Td
+(FP&A Lead) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 50 508.0 512 18 re S 0 0 0 RG
+BT
+/F1 8.5 Tf
+55.0 513.0 Td
+(T&E Navan Cutoff) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 158 508.0 m 158 526.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+163.0 513.0 Td
+(Jan 6, 2027) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 244 508.0 m 244 526.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+249.0 513.0 Td
+(All Staff) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 330 508.0 m 330 526.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+335.0 513.0 Td
+(Q4 receipts settled) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 458 508.0 m 458 526.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+463.0 513.0 Td
+(Controller) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 50 490.0 512 18 re S 0 0 0 RG
+BT
+/F1 8.5 Tf
+55.0 495.0 Td
+(Preliminary P&L) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 158 490.0 m 158 508.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+163.0 495.0 Td
+(Jan 12, 2027) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 244 490.0 m 244 508.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+249.0 495.0 Td
+(Accounting) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 330 490.0 m 330 508.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+335.0 495.0 Td
+(Draft Q4 statements) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 458 490.0 m 458 508.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+463.0 495.0 Td
+(CFO Review) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 50 472.0 512 18 re S 0 0 0 RG
+BT
+/F1 8.5 Tf
+55.0 477.0 Td
+(SOX Audit Kickoff) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 158 472.0 m 158 490.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+163.0 477.0 Td
+(Jan 18, 2027) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 244 472.0 m 244 490.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+249.0 477.0 Td
+(Internal Audit) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 330 472.0 m 330 490.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+335.0 477.0 Td
+(Control evidence pack) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 458 472.0 m 458 490.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+463.0 477.0 Td
+(Audit Comm.) Tj
+ET
+BT
+/F2 11.5 Tf
+50.0 454.0 Td
+(5. Q4 Headcount Hiring Gates and Risk Reserves) Tj
+ET
+BT
+/F1 9.5 Tf
+50.0 438.0 Td
+(Unfilled requisitions open as of November 15 require CFO re-authorization if target start dates) Tj
+ET
+BT
+/F1 9.5 Tf
+50.0 425.0 Td
+(slip into FY2027 Q1. Finance retains a $650K unallocated contingency reserve strictly for) Tj
+ET
+BT
+/F1 9.5 Tf
+50.0 412.0 Td
+(critical security remediation, customer SLA credits, or unplanned GPU burst capacity.) Tj
+ET
+BT
+/F1 9.5 Tf
+60.0 395.0 Td
+(- Backfill Policy: Approved backfill roles maintain existing cost-center bands without) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 382.0 Td
+(incremental FP&A review.) Tj
+ET
+BT
+/F1 9.5 Tf
+60.0 367.0 Td
+(- Travel Moratorium: Non-revenue-generating internal offsites are deferred during the) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 354.0 Td
+(final 3 weeks of December to preserve Q4 OpEx margins.) Tj
+ET
+BT
+/F1 9.5 Tf
+60.0 339.0 Td
+(- Board Package Delivery: Final Q4 variance deck and FY2027 operating plan are due to the) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 326.0 Td
+(Audit & Finance Committee on January 22, 2027.) Tj
+ET
+0.4 w 0.75 0.75 0.75 RG 50 46 m 562 46 l S 0 0 0 RG
+BT
+/F1 8 Tf
+50 34 Td
+(Acme Enterprise Finance | Department: finance | Allowed Roles: finance, admin | Page 2 of 2) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Title (FY2026 Q4 Operating Budget and Capital Allocation Plan) /Author (FP&A and Corporate Finance) /Subject (finance) /Keywords (department=finance; allowed_roles=finance,admin) /Department (finance) /AllowedRoles (finance,admin) >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000000272 00000 n 
+0000010945 00000 n 
+0000011081 00000 n 
+0000016850 00000 n 
+0000016986 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R /Info 9 0 R >>
+startxref
+17239
+%%EOF

@@ -1,0 +1,200 @@
+[
+  {
+    "chunk_id": "hr-leave-policy-f4517bb8-chunk-0000",
+    "source_file": "hr_leave_policy.pdf",
+    "page_number": 1,
+    "department": "hr",
+    "allowed_roles": [
+      "all"
+    ],
+    "text": "GLOBAL EMPLOYEE LEAVE AND TIME-OFF POLICY\nDoc ID: HR-POL-2026-01 | Department: hr | Allowed Roles: all | Effective: Jan 1, 2026\n1. Purpose, Eligibility, and RBAC Scope\nThis policy establishes global paid time off, sick leave, parental leave, bereavement, and\nsabbatical benefits for all full-time and eligible part-time employees of Acme Enterprise.\nBecause time-off policies apply company-wide, this document is tagged for universal employee\nretrieval (allowed_roles: all).\n- Full-time regular employees working 30+ hours per week are eligible for all leave\nprograms from their start date unless noted otherwise."
+  },
+  {
+    "chunk_id": "hr-leave-policy-f4517bb8-chunk-0001",
+    "source_file": "hr_leave_policy.pdf",
+    "page_number": 1,
+    "department": "hr",
+    "allowed_roles": [
+      "all"
+    ],
+    "text": "employees working 30+ hours per week are eligible for all leave\nprograms from their start date unless noted otherwise.\n- Part-time employees scheduled for 20 to 29 hours per week accrue Paid Time Off and sick\nleave on a prorated basis proportional to standard weekly hours.\n- Statutory regional leave entitlements (including California, New York, UK, and EU\nstatutory minimums) override company baselines wherever local law is more generous.\n2. Paid Time Off (PTO) Accrual and Carryover\nPTO accrues on a bi-weekly payroll cadence. Employees may view live accrual balances and submit\nleave requests directly in Workday. Negative PTO balances up to 24 hours may be approved by a"
+  },
+  {
+    "chunk_id": "hr-leave-policy-f4517bb8-chunk-0002",
+    "source_file": "hr_leave_policy.pdf",
+    "page_number": 1,
+    "department": "hr",
+    "allowed_roles": [
+      "all"
+    ],
+    "text": "balances and submit\nleave requests directly in Workday. Negative PTO balances up to 24 hours may be approved by a\ndirect manager for urgent personal travel.\n2.1 Annual Accrual Schedule by Tenure\nTenure Tier\nAnnual PTO\nBi-Weekly Accrual\nMax Carryover\nApproval SLA\n0 - 2 Years\n15 days (120 hrs)\n4.62 hours\n5 days (40 hrs)\n5 business days\n3 - 5 Years\n20 days (160 hrs)\n6.15 hours\n7 days (56 hrs)\n10 business days\n6 - 9 Years\n25 days (200 hrs)\n7.69 hours\n10 days (80 hrs)\n15 business days\n10+ Years\n28 days (224 hrs)\n8.62 hours\n10 days (80 hrs)\n15 business days\n- Carryover Enforcement: Balances exceeding the annual carryover cap expire on December 31"
+  },
+  {
+    "chunk_id": "hr-leave-policy-f4517bb8-chunk-0003",
+    "source_file": "hr_leave_policy.pdf",
+    "page_number": 1,
+    "department": "hr",
+    "allowed_roles": [
+      "all"
+    ],
+    "text": "(80 hrs)\n15 business days\n- Carryover Enforcement: Balances exceeding the annual carryover cap expire on December 31\nat 11:59 PM local time, except in jurisdictions where PTO payout or unlimited carryover\nis mandated by statute.\n- Extended Leave Notice: Requests spanning 5 or more consecutive business days must be\nsubmitted at least 15 business days in advance to allow sprint or customer coverage\nplanning.\n- Public Holidays: In addition to PTO, Acme Enterprise observes 12 paid corporate holidays\nper calendar year plus a paid year-end recharge week between December 25 and January 1.\n3. Sick, Wellness, Parental, and Caregiver Leave"
+  },
+  {
+    "chunk_id": "hr-leave-policy-f4517bb8-chunk-0004",
+    "source_file": "hr_leave_policy.pdf",
+    "page_number": 1,
+    "department": "hr",
+    "allowed_roles": [
+      "all"
+    ],
+    "text": "plus a paid year-end recharge week between December 25 and January 1.\n3. Sick, Wellness, Parental, and Caregiver Leave\nHealth and family leave balances are tracked separately from vacation PTO so employees never\nforfeit planned rest due to illness or caregiving responsibilities.\nLeave Category\nEntitlement\nPay Rate\nWaiting Period\nDocumentation\nPaid Sick & Wellness\n10 days / year\n100% base pay\nNone (Day 1)\nAfter 4+ consec. days\nPrimary Parental Leave\n16 weeks\n100% base pay\nNone (Day 1)\nBirth/adoption record\nCaregiver Leave\n6 weeks / 12 mos\n100% base pay\n90 days tenure\nProvider certification\nBereavement Leave\n10 business days\n100% base pay\nNone (Day 1)\nWorkday self-attest\nTenure Sabbatical"
+  },
+  {
+    "chunk_id": "hr-leave-policy-f4517bb8-chunk-0005",
+    "source_file": "hr_leave_policy.pdf",
+    "page_number": 1,
+    "department": "hr",
+    "allowed_roles": [
+      "all"
+    ],
+    "text": "certification\nBereavement Leave\n10 business days\n100% base pay\nNone (Day 1)\nWorkday self-attest\nTenure Sabbatical\n4 consecutive wks\n100% base pay\n5 years tenure\nVP coverage sign-off\nAcme Enterprise HR | Department: hr | Allowed Roles: all | Page 1 of 2"
+  },
+  {
+    "chunk_id": "hr-leave-policy-f4517bb8-chunk-0006",
+    "source_file": "hr_leave_policy.pdf",
+    "page_number": 2,
+    "department": "hr",
+    "allowed_roles": [
+      "all"
+    ],
+    "text": "3.1 Parental Leave Flexibility and Return Transition\n- Parental leave may be taken in one continuous 16-week block or split into two separate\nintervals within 12 months following birth, adoption, or foster placement.\n- Returning parents are eligible for a 4-week Ramp-Back Schedule working 80% hours at 100%\nbase compensation upon coordinating with People Operations and their manager.\n- Short-term disability benefits run concurrently with paid parental leave where required\nby state or national insurance programs so total income remains 100% of base salary.\n4. Hybrid Work, Remote Relocation, and Stipends\nCore collaboration roles follow a hybrid cadence (Tuesday through Thursday on-site)."
+  },
+  {
+    "chunk_id": "hr-leave-policy-f4517bb8-chunk-0007",
+    "source_file": "hr_leave_policy.pdf",
+    "page_number": 2,
+    "department": "hr",
+    "allowed_roles": [
+      "all"
+    ],
+    "text": "Remote Relocation, and Stipends\nCore collaboration roles follow a hybrid cadence (Tuesday through Thursday on-site).\nRemote-designated engineering and specialist positions may work from any approved tax\njurisdiction, subject to People Operations review prior to permanent relocation.\n- Ergonomics Stipend: New hires receive a $1,000 one-time stipend within 90 days of\nonboarding for desks, chairs, monitors, or lighting.\n- Monthly Connectivity: Eligible hybrid and remote employees receive $75 per month for\nhigh-speed home internet via Navan expense reimbursement.\n- Work-From-Anywhere Weeks: Employees may work remotely from an approved domestic or"
+  },
+  {
+    "chunk_id": "hr-leave-policy-f4517bb8-chunk-0008",
+    "source_file": "hr_leave_policy.pdf",
+    "page_number": 2,
+    "department": "hr",
+    "allowed_roles": [
+      "all"
+    ],
+    "text": "via Navan expense reimbursement.\n- Work-From-Anywhere Weeks: Employees may work remotely from an approved domestic or\ninternational location for up to 4 weeks per year with 14 days advance manager notice.\n4.1 Regional Holiday Observation Matrix\nRegion\nObserved Holidays\nFloating Days\nYear-End Shutdown\nPayroll Cutoff\nUnited States\n12 federal/corp\n2 floating days\nDec 25 - Jan 1\n15th & last day\nUnited Kingdom\n8 bank + 4 corp\n2 floating days\nDec 25 - Jan 1\n25th monthly\nEuropean Union\nStatutory + 2 corp\n3 floating days\nDec 25 - Jan 1\n26th monthly\nAPAC Hubs\nLocal statutory\n2 floating days\nLocal schedule\n25th monthly\n5. Leave Governance, Manager Approvals, and Escalations"
+  },
+  {
+    "chunk_id": "hr-leave-policy-f4517bb8-chunk-0009",
+    "source_file": "hr_leave_policy.pdf",
+    "page_number": 2,
+    "department": "hr",
+    "allowed_roles": [
+      "all"
+    ],
+    "text": "Hubs\nLocal statutory\n2 floating days\nLocal schedule\n25th monthly\n5. Leave Governance, Manager Approvals, and Escalations\nPeople Operations audits leave compliance quarterly across all regional payroll hubs to ensure\naccrual accuracy, statutory overtime/leave offsets, and equitable parental ramp-back scheduling.\nDisputes regarding carryover balances or regional statutory eligibility are escalated to the HR\nCompliance Partner within 5 business days.\n- Manager SLA: Managers must approve or request rescheduling of PTO requests within 3\nbusiness days of submission in Workday.\n- Blackout Exceptions: Customer-facing support and SRE on-call teams coordinate holiday"
+  },
+  {
+    "chunk_id": "hr-leave-policy-f4517bb8-chunk-0010",
+    "source_file": "hr_leave_policy.pdf",
+    "page_number": 2,
+    "department": "hr",
+    "allowed_roles": [
+      "all"
+    ],
+    "text": "days of submission in Workday.\n- Blackout Exceptions: Customer-facing support and SRE on-call teams coordinate holiday\ncoverage rotations 30 days ahead of peak quarter-end windows.\n- Exit Payouts: Unused accrued PTO is paid out upon separation wherever required by state\nor national employment law; sick leave balances are non-cashable.\nAcme Enterprise HR | Department: hr | Allowed Roles: all | Page 2 of 2"
+  },
+  {
+    "chunk_id": "engineering-runbook-efd83eb5-chunk-0000",
+    "source_file": "engineering_runbook.md",
+    "page_number": null,
+    "department": "engineering",
+    "allowed_roles": [
+      "engineering",
+      "admin"
+    ],
+    "text": "# Production Platform Engineering Runbook\n\nThis operational runbook governs production deployments, incident triage, on-call escalation, and disaster recovery for the Enterprise RAG Platform and supporting microservices. Access is restricted to Engineering and Admin roles.\n\n## 1. Service Topology and Ownership\n\n| Service | Runtime | Primary Store | Owning Squad | P95 Latency SLO |\n| --- | --- | --- | --- | --- |\n| `rag-gateway` | Go 1.24 / Envoy | Redis Cluster | Edge Infra | 45 ms |\n| `rag-ingestion-api` | Python 3.13 / FastAPI | PostgreSQL 16 + S3 | Data Ingestion | 1,800 ms |\n| `vector-retrieval` | Rust / Tonic gRPC | Qdrant HNSW | Search Core | 180 ms |"
+  },
+  {
+    "chunk_id": "engineering-runbook-efd83eb5-chunk-0001",
+    "source_file": "engineering_runbook.md",
+    "page_number": null,
+    "department": "engineering",
+    "allowed_roles": [
+      "engineering",
+      "admin"
+    ],
+    "text": "16 + S3 | Data Ingestion | 1,800 ms |\n| `vector-retrieval` | Rust / Tonic gRPC | Qdrant HNSW | Search Core | 180 ms |\n| `auth-policy-pdp` | Go / OPA | PostgreSQL Replica | Security Platform | 20 ms |\n\n### 1.1 Access Control Enforcement Flow\n\nEvery retrieval call passes caller claims (`user_id`, `department`, `roles`) from `rag-gateway` to `vector-retrieval`. Metadata filters apply strict intersection checks against `allowed_roles` before ranking:"
+  },
+  {
+    "chunk_id": "engineering-runbook-efd83eb5-chunk-0002",
+    "source_file": "engineering_runbook.md",
+    "page_number": null,
+    "department": "engineering",
+    "allowed_roles": [
+      "engineering",
+      "admin"
+    ],
+    "text": "to `vector-retrieval`. Metadata filters apply strict intersection checks against `allowed_roles` before ranking:\n\n- Callers with `role=engineering` retrieve chunks tagged `[\"all\"]` or containing `\"engineering\"`.\n- Callers with `role=finance` retrieve chunks tagged `[\"all\"]` or containing `\"finance\"`.\n- Callers with `role=admin` may audit restricted cross-department corpora when an active incident ticket ID is supplied in the `X-Audit-Reason` header.\n\n## 2. Standard Deployment and Rollback Gates\n\nAll production releases require green integration tests, backward-compatible database migrations (expand-and-contract pattern), and a 15-minute canary soak at 10% traffic."
+  },
+  {
+    "chunk_id": "engineering-runbook-efd83eb5-chunk-0003",
+    "source_file": "engineering_runbook.md",
+    "page_number": null,
+    "department": "engineering",
+    "allowed_roles": [
+      "engineering",
+      "admin"
+    ],
+    "text": "backward-compatible database migrations (expand-and-contract pattern), and a 15-minute canary soak at 10% traffic.\n\n### 2.1 Emergency Rollback Procedure\n\nExecute an immediate rollback if canary 5xx errors exceed 0.5% or P95 latency exceeds 2x SLO for 3 consecutive minutes:\n\n```bash\n# Verify rollout revision history and roll back immediately\nkubectl rollout history deployment/rag-ingestion-api -n prod-rag\nkubectl rollout undo deployment/rag-ingestion-api -n prod-rag\nkubectl rollout status deployment/rag-ingestion-api -n prod-rag --timeout=180s\n```\n\nNotice that `#` comments inside fenced shell blocks must never split Markdown sections or corrupt heading breadcrumbs."
+  },
+  {
+    "chunk_id": "engineering-runbook-efd83eb5-chunk-0004",
+    "source_file": "engineering_runbook.md",
+    "page_number": null,
+    "department": "engineering",
+    "allowed_roles": [
+      "engineering",
+      "admin"
+    ],
+    "text": "Notice that `#` comments inside fenced shell blocks must never split Markdown sections or corrupt heading breadcrumbs.\n\n## 3. Incident Severity Matrix and On-Call Escalation\n\n### 3.1 Severity Classification\n\n- **SEV-1 (Critical):** Full outage of query, ingestion, or RBAC policy evaluation affecting all tenants, or confirmed unauthorized cross-tenant/cross-role document leak. Response SLA: 5 minutes; executive bridge opened within 15 minutes.\n- **SEV-2 (High):** Partial degradation (>20% error rate in one region), ingestion worker backlog exceeding 30 minutes, or stale vector index lag >15 minutes. Response SLA: 15 minutes."
+  },
+  {
+    "chunk_id": "engineering-runbook-efd83eb5-chunk-0005",
+    "source_file": "engineering_runbook.md",
+    "page_number": null,
+    "department": "engineering",
+    "allowed_roles": [
+      "engineering",
+      "admin"
+    ],
+    "text": "region), ingestion worker backlog exceeding 30 minutes, or stale vector index lag >15 minutes. Response SLA: 15 minutes.\n- **SEV-3 (Medium):** Single-connector parsing failure or non-critical alert noise with an active mitigation. Triaged within 4 business hours.\n- **SEV-4 (Low):** Minor documentation drift or cosmetic dashboard defect scheduled into next sprint.\n\n### 3.2 Escalation Contacts and Postmortem SLA"
+  },
+  {
+    "chunk_id": "engineering-runbook-efd83eb5-chunk-0006",
+    "source_file": "engineering_runbook.md",
+    "page_number": null,
+    "department": "engineering",
+    "allowed_roles": [
+      "engineering",
+      "admin"
+    ],
+    "text": "drift or cosmetic dashboard defect scheduled into next sprint.\n\n### 3.2 Escalation Contacts and Postmortem SLA\n\n1. Declare incidents in Slack using `/incident declare` (automatically provisions a dedicated channel and pages the primary SRE via PagerDuty).\n2. Assign an **Incident Commander (IC)** and **Communications Lead** within 10 minutes for SEV-1/SEV-2 events.\n3. Publish a blameless postmortem within 48 hours of resolution, capturing root cause timeline, RBAC or observability gaps, and assigned remediation owners with due dates.\n\n## 4. Disaster Recovery and Backup Verification"
+  },
+  {
+    "chunk_id": "engineering-runbook-efd83eb5-chunk-0007",
+    "source_file": "engineering_runbook.md",
+    "page_number": null,
+    "department": "engineering",
+    "allowed_roles": [
+      "engineering",
+      "admin"
+    ],
+    "text": "or observability gaps, and assigned remediation owners with due dates.\n\n## 4. Disaster Recovery and Backup Verification\n\nPostgreSQL metadata snapshots run every 15 minutes via WAL archiving to cross-region encrypted S3 buckets (`us-west-2`), with an RPO of <= 5 minutes and RTO of <= 30 minutes. Automated restore drills run on the first Tuesday of every month in staging, validating document counts, SHA-256 checksums, and RBAC `allowed_roles` integrity."
+  }
+]

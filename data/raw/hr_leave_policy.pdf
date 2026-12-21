@@ -1,0 +1,836 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [6 0 R 8 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Length 9290 >>
+stream
+BT
+/F2 14 Tf
+50.0 742.0 Td
+(GLOBAL EMPLOYEE LEAVE AND TIME-OFF POLICY) Tj
+ET
+BT
+/F1 9 Tf
+50.0 725.0 Td
+(Doc ID: HR-POL-2026-01 | Department: hr | Allowed Roles: all | Effective: Jan 1, 2026) Tj
+ET
+0.6 w 0.25 0.25 0.25 RG 50 717.0 m 562 717.0 l S 0 0 0 RG
+BT
+/F2 11.5 Tf
+50.0 695.0 Td
+(1. Purpose, Eligibility, and RBAC Scope) Tj
+ET
+BT
+/F1 9.5 Tf
+50.0 679.0 Td
+(This policy establishes global paid time off, sick leave, parental leave, bereavement, and) Tj
+ET
+BT
+/F1 9.5 Tf
+50.0 666.0 Td
+(sabbatical benefits for all full-time and eligible part-time employees of Acme Enterprise.) Tj
+ET
+BT
+/F1 9.5 Tf
+50.0 653.0 Td
+(Because time-off policies apply company-wide, this document is tagged for universal employee) Tj
+ET
+BT
+/F1 9.5 Tf
+50.0 640.0 Td
+(retrieval \(allowed_roles: all\).) Tj
+ET
+BT
+/F1 9.5 Tf
+60.0 623.0 Td
+(- Full-time regular employees working 30+ hours per week are eligible for all leave) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 610.0 Td
+(programs from their start date unless noted otherwise.) Tj
+ET
+BT
+/F1 9.5 Tf
+60.0 595.0 Td
+(- Part-time employees scheduled for 20 to 29 hours per week accrue Paid Time Off and sick) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 582.0 Td
+(leave on a prorated basis proportional to standard weekly hours.) Tj
+ET
+BT
+/F1 9.5 Tf
+60.0 567.0 Td
+(- Statutory regional leave entitlements \(including California, New York, UK, and EU) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 554.0 Td
+(statutory minimums\) override company baselines wherever local law is more generous.) Tj
+ET
+BT
+/F2 11.5 Tf
+50.0 530.0 Td
+(2. Paid Time Off \(PTO\) Accrual and Carryover) Tj
+ET
+BT
+/F1 9.5 Tf
+50.0 514.0 Td
+(PTO accrues on a bi-weekly payroll cadence. Employees may view live accrual balances and submit) Tj
+ET
+BT
+/F1 9.5 Tf
+50.0 501.0 Td
+(leave requests directly in Workday. Negative PTO balances up to 24 hours may be approved by a) Tj
+ET
+BT
+/F1 9.5 Tf
+50.0 488.0 Td
+(direct manager for urgent personal travel.) Tj
+ET
+BT
+/F2 10.2 Tf
+50.0 467.0 Td
+(2.1 Annual Accrual Schedule by Tenure) Tj
+ET
+0.92 0.94 0.97 rg 50 439.0 512 18 re f 0 0 0 rg
+0.5 w 0.6 0.6 0.6 RG 50 439.0 512 18 re S 0 0 0 RG
+BT
+/F2 8.5 Tf
+55.0 444.0 Td
+(Tenure Tier) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 145 439.0 m 145 457.0 l S 0 0 0 RG
+BT
+/F2 8.5 Tf
+150.0 444.0 Td
+(Annual PTO) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 255 439.0 m 255 457.0 l S 0 0 0 RG
+BT
+/F2 8.5 Tf
+260.0 444.0 Td
+(Bi-Weekly Accrual) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 360 439.0 m 360 457.0 l S 0 0 0 RG
+BT
+/F2 8.5 Tf
+365.0 444.0 Td
+(Max Carryover) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 465 439.0 m 465 457.0 l S 0 0 0 RG
+BT
+/F2 8.5 Tf
+470.0 444.0 Td
+(Approval SLA) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 50 421.0 512 18 re S 0 0 0 RG
+BT
+/F1 8.5 Tf
+55.0 426.0 Td
+(0 - 2 Years) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 145 421.0 m 145 439.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+150.0 426.0 Td
+(15 days \(120 hrs\)) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 255 421.0 m 255 439.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+260.0 426.0 Td
+(4.62 hours) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 360 421.0 m 360 439.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+365.0 426.0 Td
+(5 days \(40 hrs\)) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 465 421.0 m 465 439.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+470.0 426.0 Td
+(5 business days) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 50 403.0 512 18 re S 0 0 0 RG
+BT
+/F1 8.5 Tf
+55.0 408.0 Td
+(3 - 5 Years) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 145 403.0 m 145 421.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+150.0 408.0 Td
+(20 days \(160 hrs\)) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 255 403.0 m 255 421.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+260.0 408.0 Td
+(6.15 hours) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 360 403.0 m 360 421.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+365.0 408.0 Td
+(7 days \(56 hrs\)) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 465 403.0 m 465 421.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+470.0 408.0 Td
+(10 business days) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 50 385.0 512 18 re S 0 0 0 RG
+BT
+/F1 8.5 Tf
+55.0 390.0 Td
+(6 - 9 Years) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 145 385.0 m 145 403.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+150.0 390.0 Td
+(25 days \(200 hrs\)) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 255 385.0 m 255 403.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+260.0 390.0 Td
+(7.69 hours) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 360 385.0 m 360 403.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+365.0 390.0 Td
+(10 days \(80 hrs\)) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 465 385.0 m 465 403.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+470.0 390.0 Td
+(15 business days) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 50 367.0 512 18 re S 0 0 0 RG
+BT
+/F1 8.5 Tf
+55.0 372.0 Td
+(10+ Years) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 145 367.0 m 145 385.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+150.0 372.0 Td
+(28 days \(224 hrs\)) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 255 367.0 m 255 385.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+260.0 372.0 Td
+(8.62 hours) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 360 367.0 m 360 385.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+365.0 372.0 Td
+(10 days \(80 hrs\)) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 465 367.0 m 465 385.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+470.0 372.0 Td
+(15 business days) Tj
+ET
+BT
+/F1 9.5 Tf
+60.0 355.0 Td
+(- Carryover Enforcement: Balances exceeding the annual carryover cap expire on December 31) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 342.0 Td
+(at 11:59 PM local time, except in jurisdictions where PTO payout or unlimited carryover) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 329.0 Td
+(is mandated by statute.) Tj
+ET
+BT
+/F1 9.5 Tf
+60.0 314.0 Td
+(- Extended Leave Notice: Requests spanning 5 or more consecutive business days must be) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 301.0 Td
+(submitted at least 15 business days in advance to allow sprint or customer coverage) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 288.0 Td
+(planning.) Tj
+ET
+BT
+/F1 9.5 Tf
+60.0 273.0 Td
+(- Public Holidays: In addition to PTO, Acme Enterprise observes 12 paid corporate holidays) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 260.0 Td
+(per calendar year plus a paid year-end recharge week between December 25 and January 1.) Tj
+ET
+BT
+/F2 11.5 Tf
+50.0 236.0 Td
+(3. Sick, Wellness, Parental, and Caregiver Leave) Tj
+ET
+BT
+/F1 9.5 Tf
+50.0 220.0 Td
+(Health and family leave balances are tracked separately from vacation PTO so employees never) Tj
+ET
+BT
+/F1 9.5 Tf
+50.0 207.0 Td
+(forfeit planned rest due to illness or caregiving responsibilities.) Tj
+ET
+0.92 0.94 0.97 rg 50 176.0 512 18 re f 0 0 0 rg
+0.5 w 0.6 0.6 0.6 RG 50 176.0 512 18 re S 0 0 0 RG
+BT
+/F2 8.5 Tf
+55.0 181.0 Td
+(Leave Category) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 168 176.0 m 168 194.0 l S 0 0 0 RG
+BT
+/F2 8.5 Tf
+173.0 181.0 Td
+(Entitlement) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 263 176.0 m 263 194.0 l S 0 0 0 RG
+BT
+/F2 8.5 Tf
+268.0 181.0 Td
+(Pay Rate) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 345 176.0 m 345 194.0 l S 0 0 0 RG
+BT
+/F2 8.5 Tf
+350.0 181.0 Td
+(Waiting Period) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 437 176.0 m 437 194.0 l S 0 0 0 RG
+BT
+/F2 8.5 Tf
+442.0 181.0 Td
+(Documentation) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 50 158.0 512 18 re S 0 0 0 RG
+BT
+/F1 8.5 Tf
+55.0 163.0 Td
+(Paid Sick & Wellness) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 168 158.0 m 168 176.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+173.0 163.0 Td
+(10 days / year) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 263 158.0 m 263 176.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+268.0 163.0 Td
+(100% base pay) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 345 158.0 m 345 176.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+350.0 163.0 Td
+(None \(Day 1\)) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 437 158.0 m 437 176.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+442.0 163.0 Td
+(After 4+ consec. days) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 50 140.0 512 18 re S 0 0 0 RG
+BT
+/F1 8.5 Tf
+55.0 145.0 Td
+(Primary Parental Leave) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 168 140.0 m 168 158.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+173.0 145.0 Td
+(16 weeks) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 263 140.0 m 263 158.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+268.0 145.0 Td
+(100% base pay) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 345 140.0 m 345 158.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+350.0 145.0 Td
+(None \(Day 1\)) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 437 140.0 m 437 158.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+442.0 145.0 Td
+(Birth/adoption record) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 50 122.0 512 18 re S 0 0 0 RG
+BT
+/F1 8.5 Tf
+55.0 127.0 Td
+(Caregiver Leave) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 168 122.0 m 168 140.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+173.0 127.0 Td
+(6 weeks / 12 mos) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 263 122.0 m 263 140.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+268.0 127.0 Td
+(100% base pay) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 345 122.0 m 345 140.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+350.0 127.0 Td
+(90 days tenure) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 437 122.0 m 437 140.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+442.0 127.0 Td
+(Provider certification) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 50 104.0 512 18 re S 0 0 0 RG
+BT
+/F1 8.5 Tf
+55.0 109.0 Td
+(Bereavement Leave) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 168 104.0 m 168 122.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+173.0 109.0 Td
+(10 business days) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 263 104.0 m 263 122.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+268.0 109.0 Td
+(100% base pay) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 345 104.0 m 345 122.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+350.0 109.0 Td
+(None \(Day 1\)) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 437 104.0 m 437 122.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+442.0 109.0 Td
+(Workday self-attest) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 50 86.0 512 18 re S 0 0 0 RG
+BT
+/F1 8.5 Tf
+55.0 91.0 Td
+(Tenure Sabbatical) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 168 86.0 m 168 104.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+173.0 91.0 Td
+(4 consecutive wks) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 263 86.0 m 263 104.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+268.0 91.0 Td
+(100% base pay) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 345 86.0 m 345 104.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+350.0 91.0 Td
+(5 years tenure) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 437 86.0 m 437 104.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+442.0 91.0 Td
+(VP coverage sign-off) Tj
+ET
+0.4 w 0.75 0.75 0.75 RG 50 46 m 562 46 l S 0 0 0 RG
+BT
+/F1 8 Tf
+50 34 Td
+(Acme Enterprise HR | Department: hr | Allowed Roles: all | Page 1 of 2) Tj
+ET
+endstream
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 5 0 R >>
+endobj
+7 0 obj
+<< /Length 6090 >>
+stream
+BT
+/F2 10.2 Tf
+50.0 742.0 Td
+(3.1 Parental Leave Flexibility and Return Transition) Tj
+ET
+BT
+/F1 9.5 Tf
+60.0 728.0 Td
+(- Parental leave may be taken in one continuous 16-week block or split into two separate) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 715.0 Td
+(intervals within 12 months following birth, adoption, or foster placement.) Tj
+ET
+BT
+/F1 9.5 Tf
+60.0 700.0 Td
+(- Returning parents are eligible for a 4-week Ramp-Back Schedule working 80% hours at 100%) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 687.0 Td
+(base compensation upon coordinating with People Operations and their manager.) Tj
+ET
+BT
+/F1 9.5 Tf
+60.0 672.0 Td
+(- Short-term disability benefits run concurrently with paid parental leave where required) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 659.0 Td
+(by state or national insurance programs so total income remains 100% of base salary.) Tj
+ET
+BT
+/F2 11.5 Tf
+50.0 635.0 Td
+(4. Hybrid Work, Remote Relocation, and Stipends) Tj
+ET
+BT
+/F1 9.5 Tf
+50.0 619.0 Td
+(Core collaboration roles follow a hybrid cadence \(Tuesday through Thursday on-site\).) Tj
+ET
+BT
+/F1 9.5 Tf
+50.0 606.0 Td
+(Remote-designated engineering and specialist positions may work from any approved tax) Tj
+ET
+BT
+/F1 9.5 Tf
+50.0 593.0 Td
+(jurisdiction, subject to People Operations review prior to permanent relocation.) Tj
+ET
+BT
+/F1 9.5 Tf
+60.0 576.0 Td
+(- Ergonomics Stipend: New hires receive a $1,000 one-time stipend within 90 days of) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 563.0 Td
+(onboarding for desks, chairs, monitors, or lighting.) Tj
+ET
+BT
+/F1 9.5 Tf
+60.0 548.0 Td
+(- Monthly Connectivity: Eligible hybrid and remote employees receive $75 per month for) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 535.0 Td
+(high-speed home internet via Navan expense reimbursement.) Tj
+ET
+BT
+/F1 9.5 Tf
+60.0 520.0 Td
+(- Work-From-Anywhere Weeks: Employees may work remotely from an approved domestic or) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 507.0 Td
+(international location for up to 4 weeks per year with 14 days advance manager notice.) Tj
+ET
+BT
+/F2 10.2 Tf
+50.0 485.0 Td
+(4.1 Regional Holiday Observation Matrix) Tj
+ET
+0.92 0.94 0.97 rg 50 457.0 512 18 re f 0 0 0 rg
+0.5 w 0.6 0.6 0.6 RG 50 457.0 512 18 re S 0 0 0 RG
+BT
+/F2 8.5 Tf
+55.0 462.0 Td
+(Region) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 152 457.0 m 152 475.0 l S 0 0 0 RG
+BT
+/F2 8.5 Tf
+157.0 462.0 Td
+(Observed Holidays) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 262 457.0 m 262 475.0 l S 0 0 0 RG
+BT
+/F2 8.5 Tf
+267.0 462.0 Td
+(Floating Days) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 357 457.0 m 357 475.0 l S 0 0 0 RG
+BT
+/F2 8.5 Tf
+362.0 462.0 Td
+(Year-End Shutdown) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 462 457.0 m 462 475.0 l S 0 0 0 RG
+BT
+/F2 8.5 Tf
+467.0 462.0 Td
+(Payroll Cutoff) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 50 439.0 512 18 re S 0 0 0 RG
+BT
+/F1 8.5 Tf
+55.0 444.0 Td
+(United States) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 152 439.0 m 152 457.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+157.0 444.0 Td
+(12 federal/corp) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 262 439.0 m 262 457.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+267.0 444.0 Td
+(2 floating days) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 357 439.0 m 357 457.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+362.0 444.0 Td
+(Dec 25 - Jan 1) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 462 439.0 m 462 457.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+467.0 444.0 Td
+(15th & last day) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 50 421.0 512 18 re S 0 0 0 RG
+BT
+/F1 8.5 Tf
+55.0 426.0 Td
+(United Kingdom) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 152 421.0 m 152 439.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+157.0 426.0 Td
+(8 bank + 4 corp) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 262 421.0 m 262 439.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+267.0 426.0 Td
+(2 floating days) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 357 421.0 m 357 439.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+362.0 426.0 Td
+(Dec 25 - Jan 1) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 462 421.0 m 462 439.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+467.0 426.0 Td
+(25th monthly) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 50 403.0 512 18 re S 0 0 0 RG
+BT
+/F1 8.5 Tf
+55.0 408.0 Td
+(European Union) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 152 403.0 m 152 421.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+157.0 408.0 Td
+(Statutory + 2 corp) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 262 403.0 m 262 421.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+267.0 408.0 Td
+(3 floating days) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 357 403.0 m 357 421.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+362.0 408.0 Td
+(Dec 25 - Jan 1) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 462 403.0 m 462 421.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+467.0 408.0 Td
+(26th monthly) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 50 385.0 512 18 re S 0 0 0 RG
+BT
+/F1 8.5 Tf
+55.0 390.0 Td
+(APAC Hubs) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 152 385.0 m 152 403.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+157.0 390.0 Td
+(Local statutory) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 262 385.0 m 262 403.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+267.0 390.0 Td
+(2 floating days) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 357 385.0 m 357 403.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+362.0 390.0 Td
+(Local schedule) Tj
+ET
+0.5 w 0.6 0.6 0.6 RG 462 385.0 m 462 403.0 l S 0 0 0 RG
+BT
+/F1 8.5 Tf
+467.0 390.0 Td
+(25th monthly) Tj
+ET
+BT
+/F2 11.5 Tf
+50.0 367.0 Td
+(5. Leave Governance, Manager Approvals, and Escalations) Tj
+ET
+BT
+/F1 9.5 Tf
+50.0 351.0 Td
+(People Operations audits leave compliance quarterly across all regional payroll hubs to ensure) Tj
+ET
+BT
+/F1 9.5 Tf
+50.0 338.0 Td
+(accrual accuracy, statutory overtime/leave offsets, and equitable parental ramp-back scheduling.) Tj
+ET
+BT
+/F1 9.5 Tf
+50.0 325.0 Td
+(Disputes regarding carryover balances or regional statutory eligibility are escalated to the HR) Tj
+ET
+BT
+/F1 9.5 Tf
+50.0 312.0 Td
+(Compliance Partner within 5 business days.) Tj
+ET
+BT
+/F1 9.5 Tf
+60.0 295.0 Td
+(- Manager SLA: Managers must approve or request rescheduling of PTO requests within 3) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 282.0 Td
+(business days of submission in Workday.) Tj
+ET
+BT
+/F1 9.5 Tf
+60.0 267.0 Td
+(- Blackout Exceptions: Customer-facing support and SRE on-call teams coordinate holiday) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 254.0 Td
+(coverage rotations 30 days ahead of peak quarter-end windows.) Tj
+ET
+BT
+/F1 9.5 Tf
+60.0 239.0 Td
+(- Exit Payouts: Unused accrued PTO is paid out upon separation wherever required by state) Tj
+ET
+BT
+/F1 9.5 Tf
+67.0 226.0 Td
+(or national employment law; sick leave balances are non-cashable.) Tj
+ET
+0.4 w 0.75 0.75 0.75 RG 50 46 m 562 46 l S 0 0 0 RG
+BT
+/F1 8 Tf
+50 34 Td
+(Acme Enterprise HR | Department: hr | Allowed Roles: all | Page 2 of 2) Tj
+ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 7 0 R >>
+endobj
+9 0 obj
+<< /Title (Global Employee Leave and Time-Off Policy) /Author (People Operations) /Subject (hr) /Keywords (department=hr; allowed_roles=all) /Department (hr) /AllowedRoles (all) >>
+endobj
+xref
+0 10
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000127 00000 n 
+0000000197 00000 n 
+0000000272 00000 n 
+0000009614 00000 n 
+0000009750 00000 n 
+0000015892 00000 n 
+0000016028 00000 n 
+trailer
+<< /Size 10 /Root 1 0 R /Info 9 0 R >>
+startxref
+16224
+%%EOF
