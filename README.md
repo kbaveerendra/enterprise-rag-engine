@@ -12,9 +12,13 @@ enterprise_rag_engine/
 │   ├── ingestion.py         # PyMuPDF/Markdown parsing, cleaning & sliding-window chunker
 │   ├── schemas.py           # DocumentChunk, QueryRequest, Citation, QueryResponse & API models
 │   ├── retriever.py         # BM25 + ChromaDB hybrid search + RBAC filtering
-│   └── generator.py         # Strict citation LLM prompt & grounded answer generator
+│   ├── generator.py         # Strict citation LLM prompt & grounded answer generator
+│   └── guardrails.py        # Prompt-injection detection & PII redaction
 ├── data/
 │   └── raw/                 # Sample HR, Engineering, Finance, and Legal PDF/MD files
+├── evals/
+│   ├── golden_set.json      # 28 test Q&A pairs, RBAC negative cases & guardrail checks
+│   └── run_evals.py         # Automated RAG + security evaluation runner & metrics report
 ├── requirements.txt
 ├── .env.example
 └── README.md
@@ -134,6 +138,17 @@ Example `QueryResponse`:
 
 ```bash
 curl "http://localhost:8000/chunks?role=engineering"
+```
+
+### Run Automated Evaluations (`evals/run_evals.py`)
+
+Run the 28-case evaluation suite (covering HR, Engineering, Finance, Legal, cross-role RBAC isolation, prompt-injection blocking, and PII redaction):
+
+```bash
+python evals/run_evals.py
+# Saves metrics and per-case results to evals/eval_report.json
+# Or evaluate a running server:
+python evals/run_evals.py --base-url http://127.0.0.1:8000
 ```
 
 ## Configuration

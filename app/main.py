@@ -6,11 +6,17 @@ import logging
 import os
 from pathlib import Path
 
-from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile, status
+from fastapi import FastAPI, File, Form, HTTPException, Query, Response, UploadFile, status
 from pydantic import BaseModel, Field, model_validator
 
 from app import __version__
 from app.generator import AnswerGenerator
+from app.guardrails import (
+    check_prompt_injection,
+    redact_pii,
+    redact_retrieved_context,
+    sanitize_output_text,
+)
 from app.ingestion import (
     ingest_document,
     load_chunks_from_json,
@@ -278,8 +284,25 @@ def create_app(
         status_code=status.HTTP_200_OK,
         tags=["Retrieval"],
     )
-    def query_rag(request: QueryRequest) -> QueryResponse:
-        """Run RBAC-filtered hybrid BM25 + ChromaDB retrieval and return a cited answer."""
+    def query_rag(request: QueryRequest, response: Response) -> QueryResponse:
+        """Run security guardrails, RBAC-filtered hybrid retrieval, and cited generation."""
+        injection = check_prompt_injection(request.question)
+        if injection.is_injection:
+            logger.warning(
+                "Blocked query for role='%s': %s",
+                request.user_role,
+                injection.reason,
+            )
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"Query blocked by security guardrails: {injection.reason}",
+            )
+
+        pii_check = redact_pii(request.question)
+        sanitized_question = pii_check.redacted_text
+        if pii_check.had_pii:
+            logger.info("Redacted input PII categories: %s", pii_check.redactions)
+
         bm25_count, chroma_count = retriever.stats()
         if bm25_count == 0 and chroma_count == 0:
             raise HTTPException(
@@ -289,7 +312,7 @@ def create_app(
 
         try:
             retrieved = retriever.search(
-                question=request.question,
+                question=sanitized_question,
                 user_role=request.user_role,
                 top_k=request.top_k,
             )
@@ -299,10 +322,19 @@ def create_app(
                 detail=str(exc),
             ) from exc
 
-        return generator.generate(
-            question=request.question,
+        safe_retrieved, context_had_pii = redact_retrieved_context(retrieved)
+        generated = generator.generate(
+            question=sanitized_question,
             user_role=request.user_role,
-            results=retrieved,
+            results=safe_retrieved,
+        )
+        output_check = sanitize_output_text(generated.answer)
+        if pii_check.had_pii or context_had_pii or output_check.had_pii:
+            response.headers["X-PII-Redacted"] = "true"
+
+        return QueryResponse(
+            answer=output_check.redacted_text,
+            citations=generated.citations,
         )
 
     return application

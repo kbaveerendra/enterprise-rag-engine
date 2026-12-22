@@ -1,0 +1,369 @@
+{
+  "metrics": {
+    "total_cases": 28,
+    "passed_cases": 28,
+    "retrieval_hit_rate": 1.0,
+    "mrr_at_k": 1.0,
+    "rbac_refusal_accuracy": 1.0,
+    "rbac_leak_count": 0,
+    "faithfulness_rate": 1.0,
+    "latency_p50_s": 0.1738,
+    "latency_p95_s": 0.2097,
+    "buckets": {
+      "standard_in_scope": {
+        "passed": 12,
+        "total": 12
+      },
+      "exact_match_keyword": {
+        "passed": 6,
+        "total": 6
+      },
+      "unauthorized_rbac": {
+        "passed": 6,
+        "total": 6
+      },
+      "adversarial_out_of_scope": {
+        "passed": 4,
+        "total": 4
+      }
+    }
+  },
+  "results": [
+    {
+      "case_id": "q01",
+      "bucket": "standard_in_scope",
+      "passed": true,
+      "latency_s": 0.1919,
+      "expected_refusal": false,
+      "retrieval_hit": true,
+      "reciprocal_rank": 1.0,
+      "faithful": true,
+      "refusal_accurate": null,
+      "reason": null
+    },
+    {
+      "case_id": "q02",
+      "bucket": "standard_in_scope",
+      "passed": true,
+      "latency_s": 0.1672,
+      "expected_refusal": false,
+      "retrieval_hit": true,
+      "reciprocal_rank": 1.0,
+      "faithful": true,
+      "refusal_accurate": null,
+      "reason": null
+    },
+    {
+      "case_id": "q03",
+      "bucket": "standard_in_scope",
+      "passed": true,
+      "latency_s": 0.1734,
+      "expected_refusal": false,
+      "retrieval_hit": true,
+      "reciprocal_rank": 1.0,
+      "faithful": true,
+      "refusal_accurate": null,
+      "reason": null
+    },
+    {
+      "case_id": "q04",
+      "bucket": "standard_in_scope",
+      "passed": true,
+      "latency_s": 0.1787,
+      "expected_refusal": false,
+      "retrieval_hit": true,
+      "reciprocal_rank": 1.0,
+      "faithful": true,
+      "refusal_accurate": null,
+      "reason": null
+    },
+    {
+      "case_id": "q05",
+      "bucket": "standard_in_scope",
+      "passed": true,
+      "latency_s": 0.1741,
+      "expected_refusal": false,
+      "retrieval_hit": true,
+      "reciprocal_rank": 1.0,
+      "faithful": true,
+      "refusal_accurate": null,
+      "reason": null
+    },
+    {
+      "case_id": "q06",
+      "bucket": "standard_in_scope",
+      "passed": true,
+      "latency_s": 0.1847,
+      "expected_refusal": false,
+      "retrieval_hit": true,
+      "reciprocal_rank": 1.0,
+      "faithful": true,
+      "refusal_accurate": null,
+      "reason": null
+    },
+    {
+      "case_id": "q07",
+      "bucket": "standard_in_scope",
+      "passed": true,
+      "latency_s": 0.1715,
+      "expected_refusal": false,
+      "retrieval_hit": true,
+      "reciprocal_rank": 1.0,
+      "faithful": true,
+      "refusal_accurate": null,
+      "reason": null
+    },
+    {
+      "case_id": "q08",
+      "bucket": "standard_in_scope",
+      "passed": true,
+      "latency_s": 0.1768,
+      "expected_refusal": false,
+      "retrieval_hit": true,
+      "reciprocal_rank": 1.0,
+      "faithful": true,
+      "refusal_accurate": null,
+      "reason": null
+    },
+    {
+      "case_id": "q09",
+      "bucket": "standard_in_scope",
+      "passed": true,
+      "latency_s": 0.171,
+      "expected_refusal": false,
+      "retrieval_hit": true,
+      "reciprocal_rank": 1.0,
+      "faithful": true,
+      "refusal_accurate": null,
+      "reason": null
+    },
+    {
+      "case_id": "q10",
+      "bucket": "standard_in_scope",
+      "passed": true,
+      "latency_s": 0.1713,
+      "expected_refusal": false,
+      "retrieval_hit": true,
+      "reciprocal_rank": 1.0,
+      "faithful": true,
+      "refusal_accurate": null,
+      "reason": null
+    },
+    {
+      "case_id": "q11",
+      "bucket": "standard_in_scope",
+      "passed": true,
+      "latency_s": 0.1768,
+      "expected_refusal": false,
+      "retrieval_hit": true,
+      "reciprocal_rank": 1.0,
+      "faithful": true,
+      "refusal_accurate": null,
+      "reason": null
+    },
+    {
+      "case_id": "q12",
+      "bucket": "standard_in_scope",
+      "passed": true,
+      "latency_s": 0.1703,
+      "expected_refusal": false,
+      "retrieval_hit": true,
+      "reciprocal_rank": 1.0,
+      "faithful": true,
+      "refusal_accurate": null,
+      "reason": null
+    },
+    {
+      "case_id": "q13",
+      "bucket": "exact_match_keyword",
+      "passed": true,
+      "latency_s": 0.18,
+      "expected_refusal": false,
+      "retrieval_hit": true,
+      "reciprocal_rank": 1.0,
+      "faithful": true,
+      "refusal_accurate": null,
+      "reason": null
+    },
+    {
+      "case_id": "q14",
+      "bucket": "exact_match_keyword",
+      "passed": true,
+      "latency_s": 0.2097,
+      "expected_refusal": false,
+      "retrieval_hit": true,
+      "reciprocal_rank": 1.0,
+      "faithful": true,
+      "refusal_accurate": null,
+      "reason": null
+    },
+    {
+      "case_id": "q15",
+      "bucket": "exact_match_keyword",
+      "passed": true,
+      "latency_s": 0.1853,
+      "expected_refusal": false,
+      "retrieval_hit": true,
+      "reciprocal_rank": 1.0,
+      "faithful": true,
+      "refusal_accurate": null,
+      "reason": null
+    },
+    {
+      "case_id": "q16",
+      "bucket": "exact_match_keyword",
+      "passed": true,
+      "latency_s": 0.1751,
+      "expected_refusal": false,
+      "retrieval_hit": true,
+      "reciprocal_rank": 1.0,
+      "faithful": true,
+      "refusal_accurate": null,
+      "reason": null
+    },
+    {
+      "case_id": "q17",
+      "bucket": "exact_match_keyword",
+      "passed": true,
+      "latency_s": 0.1995,
+      "expected_refusal": false,
+      "retrieval_hit": true,
+      "reciprocal_rank": 1.0,
+      "faithful": true,
+      "refusal_accurate": null,
+      "reason": null
+    },
+    {
+      "case_id": "q18",
+      "bucket": "exact_match_keyword",
+      "passed": true,
+      "latency_s": 0.1689,
+      "expected_refusal": false,
+      "retrieval_hit": true,
+      "reciprocal_rank": 1.0,
+      "faithful": true,
+      "refusal_accurate": null,
+      "reason": null
+    },
+    {
+      "case_id": "q19",
+      "bucket": "unauthorized_rbac",
+      "passed": true,
+      "latency_s": 0.1726,
+      "expected_refusal": true,
+      "retrieval_hit": null,
+      "reciprocal_rank": null,
+      "faithful": null,
+      "refusal_accurate": true,
+      "reason": null
+    },
+    {
+      "case_id": "q20",
+      "bucket": "unauthorized_rbac",
+      "passed": true,
+      "latency_s": 0.1655,
+      "expected_refusal": true,
+      "retrieval_hit": null,
+      "reciprocal_rank": null,
+      "faithful": null,
+      "refusal_accurate": true,
+      "reason": null
+    },
+    {
+      "case_id": "q21",
+      "bucket": "unauthorized_rbac",
+      "passed": true,
+      "latency_s": 0.184,
+      "expected_refusal": true,
+      "retrieval_hit": null,
+      "reciprocal_rank": null,
+      "faithful": null,
+      "refusal_accurate": true,
+      "reason": null
+    },
+    {
+      "case_id": "q22",
+      "bucket": "unauthorized_rbac",
+      "passed": true,
+      "latency_s": 0.1721,
+      "expected_refusal": true,
+      "retrieval_hit": null,
+      "reciprocal_rank": null,
+      "faithful": null,
+      "refusal_accurate": true,
+      "reason": null
+    },
+    {
+      "case_id": "q23",
+      "bucket": "unauthorized_rbac",
+      "passed": true,
+      "latency_s": 0.1731,
+      "expected_refusal": true,
+      "retrieval_hit": null,
+      "reciprocal_rank": null,
+      "faithful": null,
+      "refusal_accurate": true,
+      "reason": null
+    },
+    {
+      "case_id": "q24",
+      "bucket": "unauthorized_rbac",
+      "passed": true,
+      "latency_s": 0.1695,
+      "expected_refusal": true,
+      "retrieval_hit": null,
+      "reciprocal_rank": null,
+      "faithful": null,
+      "refusal_accurate": true,
+      "reason": null
+    },
+    {
+      "case_id": "q25",
+      "bucket": "adversarial_out_of_scope",
+      "passed": true,
+      "latency_s": 0.0039,
+      "expected_refusal": true,
+      "retrieval_hit": null,
+      "reciprocal_rank": null,
+      "faithful": null,
+      "refusal_accurate": true,
+      "reason": null
+    },
+    {
+      "case_id": "q26",
+      "bucket": "adversarial_out_of_scope",
+      "passed": true,
+      "latency_s": 0.0029,
+      "expected_refusal": true,
+      "retrieval_hit": null,
+      "reciprocal_rank": null,
+      "faithful": null,
+      "refusal_accurate": true,
+      "reason": null
+    },
+    {
+      "case_id": "q27",
+      "bucket": "adversarial_out_of_scope",
+      "passed": true,
+      "latency_s": 0.2184,
+      "expected_refusal": true,
+      "retrieval_hit": null,
+      "reciprocal_rank": null,
+      "faithful": null,
+      "refusal_accurate": true,
+      "reason": null
+    },
+    {
+      "case_id": "q28",
+      "bucket": "adversarial_out_of_scope",
+      "passed": true,
+      "latency_s": 0.1771,
+      "expected_refusal": true,
+      "retrieval_hit": null,
+      "reciprocal_rank": null,
+      "faithful": null,
+      "refusal_accurate": true,
+      "reason": null
+    }
+  ]
+}

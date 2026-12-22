@@ -22,15 +22,17 @@ from app.schemas import DocumentChunk
 logger = logging.getLogger(__name__)
 
 _TOKEN_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*")
+_REDACTED_PLACEHOLDER_RE = re.compile(r"\[REDACTED_[A-Z_]+\]")
 _STOP_TOKENS = frozenset(
     {"a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "how", "in", "is", "it", "of", "on", "or", "the", "to", "what", "when", "where", "which", "who", "with"}
 )
 
 
 def tokenize(text: str) -> list[str]:
-    """Tokenize text while keeping hyphenated codes (e.g., 'sev-1') and skipping 1-char noise."""
+    """Tokenize text while preserving hyphenated codes and ignoring PII placeholders."""
+    cleaned = _REDACTED_PLACEHOLDER_RE.sub(" ", text)
     tokens: list[str] = []
-    for raw in _TOKEN_RE.findall(text.lower()):
+    for raw in _TOKEN_RE.findall(cleaned.lower()):
         if len(raw) >= 2 and raw not in _STOP_TOKENS:
             tokens.append(raw)
         if "-" in raw:
@@ -104,7 +106,7 @@ class HybridRetriever:
         embedding_function: EmbeddingFunction[Any] | None = None,
         candidate_k: int = 10,
         rrf_k: int = 60,
-        max_cosine_distance: float | None = 0.72,
+        max_cosine_distance: float | None = 0.68,
     ) -> None:
         self.chroma_persist_dir = chroma_persist_dir
         self.chunks_json_path = chunks_json_path
@@ -124,6 +126,7 @@ class HybridRetriever:
 
         self._chunks: list[DocumentChunk] = []
         self._chunk_by_id: dict[str, DocumentChunk] = {}
+        self._chunk_token_sets: list[set[str]] = []
         self._bm25: BM25Okapi | None = None
 
         self._hydrate_bm25_if_ready()
@@ -145,6 +148,7 @@ class HybridRetriever:
         self._chunks = list(chunks)
         self._chunk_by_id = {c.chunk_id: c for c in self._chunks}
         tokenized = [tokenize(c.text) or ["_empty_"] for c in self._chunks]
+        self._chunk_token_sets = [set(toks) for toks in tokenized]
         self._bm25 = BM25Okapi(tokenized)
 
     def index_from_json(self, json_path: Path | None = None) -> tuple[int, int]:
@@ -269,11 +273,18 @@ class HybridRetriever:
         if not q_tokens:
             return []
 
+        unique_q = set(q_tokens)
+        min_required_hits = 1 if len(unique_q) <= 2 else max(2, int(len(unique_q) * 0.35 + 0.999))
+
         scores = self._bm25.get_scores(q_tokens)
         scored_pairs: list[tuple[float, DocumentChunk]] = []
-        for chunk, score in zip(self._chunks, scores):
-            # Enforce RBAC before collecting top-N BM25 candidates.
-            if score > 0 and is_role_authorized(chunk.allowed_roles, user_role):
+        for chunk, chunk_tokens, score in zip(self._chunks, self._chunk_token_sets, scores):
+            # Enforce RBAC and minimum lexical query coverage before collecting top-N BM25 candidates.
+            if (
+                score > 0
+                and is_role_authorized(chunk.allowed_roles, user_role)
+                and len(unique_q & chunk_tokens) >= min_required_hits
+            ):
                 scored_pairs.append((float(score), chunk))
 
         scored_pairs.sort(key=lambda pair: pair[0], reverse=True)

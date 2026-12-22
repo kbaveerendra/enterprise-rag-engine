@@ -56,27 +56,33 @@ def _extractive_fallback_answer(
     lines: list[str] = []
 
     for idx, item in enumerate(results, start=1):
-        # Join soft-wrapped PDF lines while preserving paragraph and bullet boundaries.
-        unwrapped = re.sub(r"\n(?![-*#]|\d+\.|\n)", " ", item.chunk.text)
-        candidates = [
+        # Join soft-wrapped PDF lines while preserving paragraph, bullet, and numbered-list boundaries.
+        unwrapped = re.sub(r"\n(?![-*#|]|\d+\.\s|\n)", " ", item.chunk.text)
+        raw_parts = [
             re.sub(r"^[-*]\s+", "", part.strip())
-            for part in re.split(r"(?<=[.!?])\s+|\n+", unwrapped)
-            if len(part.strip()) >= 20
+            for part in re.split(r"(?<=[.!?])\s+(?=[A-Z0-9`*#])|\n+", unwrapped)
+            if len(part.strip()) >= 12
         ]
-        if not candidates:
-            snippet = re.sub(r"\s+", " ", unwrapped).strip()[:240]
+        if not raw_parts:
+            snippet = re.sub(r"\s+", " ", unwrapped).strip()[:500]
             lines.append(f"- {snippet} [{idx}]")
             continue
 
-        scored = sorted(
-            candidates,
-            key=lambda s: len(q_terms & set(tokenize(s))),
-            reverse=True,
+        # Score parts while preserving relative document order when selecting top matches.
+        scored = [
+            (pos, len(q_terms & set(tokenize(part))), part)
+            for pos, part in enumerate(raw_parts)
+        ]
+        scored.sort(key=lambda entry: (-entry[1], entry[0]))
+        positive_matches = [entry for entry in scored if entry[1] > 0]
+        selected = sorted(
+            positive_matches[:3] if positive_matches else scored[:1],
+            key=lambda entry: entry[0],
         )
-        best = re.sub(r"\s+", " ", scored[0]).strip()
-        if len(best) > 280:
-            best = best[:277].rstrip() + "..."
-        lines.append(f"- {best} [{idx}]")
+        excerpt = re.sub(r"\s+", " ", " ".join(entry[2] for entry in selected)).strip()
+        if len(excerpt) > 650:
+            excerpt = excerpt[:647].rstrip() + "..."
+        lines.append(f"- {excerpt} [{idx}]")
 
     return "\n".join(lines)
 
