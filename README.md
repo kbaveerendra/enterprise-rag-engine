@@ -1,6 +1,115 @@
 # Enterprise RAG Engine
 
-A FastAPI-based Enterprise RAG engine featuring PDF (`PyMuPDF`) and Markdown ingestion, sliding-window chunking, hybrid search (`BM25` + `ChromaDB` with Reciprocal Rank Fusion), Role-Based Access Control (RBAC), and strictly cited answer generation.
+RBAC-enforced enterprise RAG engine combining **BM25 + ChromaDB (`all-MiniLM-L6-v2`) hybrid retrieval with RRF**, deterministic prompt-injection & PII guardrails, strictly cited FastAPI answers, and a **Streamlit** demo UI.
+
+- **Streamlit Demo UI:** `http://localhost:8501` *(Streamlit Community Cloud: `https://your-app.streamlit.app`)*
+- **FastAPI Swagger Docs:** `http://localhost:8000/docs` *(Render API: `https://your-app.onrender.com/docs`)*
+- **Health Check:** `http://localhost:8000/health`
+- **Demo Walkthrough (GIF / Loom):** *Coming soon — walkthrough clip & UI capture slot (`docs/demo.gif`)*
+
+## Architecture Flow
+
+```text
+Docs (PDF / MD) ─▶ Ingestion & Sliding-Window Chunking + RBAC Metadata ─▶ data/processed_chunks.json
+                                                                                 │
+User Query + Role ─▶ Regex Guardrails (Injection Block + PII Mask)               ▼
+                          │                                              BM25Okapi + ChromaDB
+                          └───────▶ Pre-Filtered RBAC Hybrid Search (RRF 1/(60+rank)) ───────┘
+                                                      │
+                                                      ▼
+                              Output PII Scrub + Grounded LLM ([1], [2] Citations)
+```
+
+```mermaid
+flowchart LR
+    Docs["Docs<br/>(PDF / MD)"] -->|"POST /ingest"| Chunk["Chunking + RBAC Metadata<br/>(PyMuPDF + Sliding Window)"]
+    Chunk --> Store["processed_chunks.json"]
+    Store -->|"Startup / POST /index"| Index["BM25 + Vector Indexes<br/>(BM25Okapi + ChromaDB)"]
+    Query["User Query + Role"] -->|"POST /query"| GuardIn["Guardrails<br/>(Injection Block + PII Mask)"]
+    GuardIn --> Index
+    Index -->|"Pre-Filter + RRF<br/>1/(60+r_bm25) + 1/(60+r_vec)"| LLM["Grounded LLM<br/>(Strict [1], [2] Citations)"]
+    LLM --> GuardOut["Output PII Scrub"]
+    GuardOut --> UI["FastAPI + Streamlit UI"]
+```
+
+## Eval Benchmarks
+
+Measured via [`evals/run_evals.py`](evals/run_evals.py) across 28 cases in [`evals/golden_set.json`](evals/golden_set.json) and saved in [`evals/eval_report.json`](evals/eval_report.json):
+
+| Metric | Measured Result | Scope |
+| --- | --- | --- |
+| **Overall Pass Rate** | **28 / 28 (100.0%)** | All 4 evaluation buckets |
+| **Retrieval Hit-Rate** | **100.0% (MRR 1.000)** | 18 authorized queries |
+| **RBAC / Refusal Accuracy** | **100.0% (0 leaks)** | 10 unauthorized & adversarial queries |
+| **Faithfulness / Grounding** | **100.0%** | 18 authorized queries (keywords + `[n]` citations) |
+| **Latency (p50 / p95)** | **0.1835s / 0.2056s** | 28 queries (in-process `TestClient` + local ONNX MiniLM) |
+
+<details>
+<summary>Per-Bucket Breakdown (28 / 28 Passed)</summary>
+
+| Evaluation Bucket | Passed | Total |
+| --- | --- | --- |
+| `standard_in_scope` | 12 | 12 |
+| `exact_match_keyword` | 6 | 6 |
+| `unauthorized_rbac` | 6 | 6 |
+| `adversarial_out_of_scope` | 4 | 4 |
+
+</details>
+
+## Key Design Decisions
+
+- **Hybrid RRF over pure vector search:** Dense embeddings capture paraphrased policy questions, while `BM25Okapi` catches exact operational terms (`kubectl rollout undo`, policy IDs, dollar thresholds). Fusing top-10 candidates per leg via Reciprocal Rank Fusion (`score = 1/(60 + rank_bm25) + 1/(60 + rank_vector)`) boosts exact-match recall (`6/6` keyword bucket) without fragile cross-model score normalization.
+- **Pre-retrieval RBAC metadata filtering over post-filtering:** Passing ChromaDB `where` filters (`role_<user_role>` or `role_all`) into vector queries and checking `is_role_authorized()` prior to BM25 ranking guarantees restricted chunks never enter the top-`k` pool, crowd out allowed chunks, or reach the LLM prompt (`0` leaks across all unauthorized/adversarial cases).
+- **Deterministic regex guardrails over an extra guardrail LLM:** Compiled regex rules in [`app/guardrails.py`](app/guardrails.py) block prompt-injection/role-escalation attempts (`HTTP 400`) and mask PII/credentials (emails, phones, PAN, Aadhaar, SSN, cards, tokens) across query input, retrieved chunks, and final responses with sub-millisecond latency overhead.
+- **Grounded refusal + ephemeral-safe startup indexing:** Retrieved chunks are numbered `[1]`, `[2]` with strict system instructions and zero-hit refusal (`"I do not have enough authorized information to answer this."`), while `HybridRetriever` auto-rebuilds `data/chroma_db` and BM25 from `data/processed_chunks.json` on startup when local vector storage is missing or reset on cloud redeploys.
+
+## Quickstart
+
+### Run Locally with Docker Compose
+
+```bash
+cp .env.example .env
+docker compose up --build
+```
+
+- **Streamlit UI:** `http://localhost:8501`
+- **FastAPI Swagger Docs:** `http://localhost:8000/docs`
+
+> Note: [`docker-compose.yml`](docker-compose.yml) builds both `backend` (`:8000`, `env_file: .env`) and `frontend` (`:8501`, `API_URL=http://backend:8000`, waiting for backend `/health`). All 32 sample chunks in [`data/processed_chunks.json`](data/processed_chunks.json) auto-index into ChromaDB + BM25 on startup.
+
+<details>
+<summary>Alternative: Local Python Virtual Environment (Python 3.11–3.14)</summary>
+
+> `chromadb>=0.6` relies on `onnxruntime`, which ships prebuilt wheels for Python 3.11–3.14.
+
+```bash
+uv venv --python 3.13 venv
+# Linux/macOS: source venv/bin/activate
+# Windows PowerShell: .\venv\Scripts\Activate.ps1
+
+pip install -r requirements.txt
+cp .env.example .env
+
+# Terminal 1: FastAPI backend
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
+# Terminal 2: Streamlit frontend
+streamlit run ui.py --server.port 8501
+```
+
+</details>
+
+<details>
+<summary>Alternative: Free Cloud Deployment (Render + Streamlit Community Cloud)</summary>
+
+1. **Backend on Render (Free Web Service):** Connect your GitHub repo and pick **Docker** (uses [`Dockerfile`](Dockerfile) on `python:3.11-slim` with `${PORT:-8000}` or [`render.yaml`](render.yaml)) or native Python (`pip install -r requirements.txt` / `uvicorn app.main:app --host 0.0.0.0 --port $PORT`). Add optional env vars (`OPENAI_API_KEY`, `LLM_MODEL=gpt-4o-mini`) and set health check path to `/health`. Note that free services spin down after ~15 minutes of inactivity and take ~30–60s to wake on first request.
+2. **Frontend on Streamlit Community Cloud (`share.streamlit.io`):** Sign in with GitHub, select your repository and `ui.py`, and add your Render backend URL in **Advanced settings → Secrets**:
+   ```toml
+   API_URL = "https://your-app.onrender.com"
+   ```
+   `ui.py` reads `API_URL` from env vars or `st.secrets` and allows up to `70s` on queries for Render cold starts.
+
+</details>
 
 ## Project Structure
 
@@ -8,166 +117,66 @@ A FastAPI-based Enterprise RAG engine featuring PDF (`PyMuPDF`) and Markdown ing
 enterprise_rag_engine/
 ├── app/
 │   ├── __init__.py
-│   ├── main.py              # FastAPI app, /ingest, /chunks, /index, and /query endpoints
+│   ├── main.py              # FastAPI app (/health, /ingest, /chunks, /index, /query)
 │   ├── ingestion.py         # PyMuPDF/Markdown parsing, cleaning & sliding-window chunker
-│   ├── schemas.py           # DocumentChunk, QueryRequest, Citation, QueryResponse & API models
-│   ├── retriever.py         # BM25 + ChromaDB hybrid search + RBAC filtering
-│   ├── generator.py         # Strict citation LLM prompt & grounded answer generator
-│   └── guardrails.py        # Prompt-injection detection & PII redaction
+│   ├── schemas.py           # Pydantic models (DocumentChunk, QueryRequest, Citation, QueryResponse)
+│   ├── retriever.py         # BM25 + ChromaDB hybrid search, RBAC pre-filtering & startup auto-index
+│   ├── generator.py         # Strict inline-citation prompt & grounded answer generator
+│   └── guardrails.py        # Prompt-injection checks + email/phone/PAN/Aadhaar/SSN/card redaction
 ├── data/
-│   └── raw/                 # Sample HR, Engineering, Finance, and Legal PDF/MD files
+│   ├── raw/                 # Sample HR, Engineering, Finance, and Legal PDF/MD files
+│   └── processed_chunks.json
 ├── evals/
-│   ├── golden_set.json      # 28 test Q&A pairs, RBAC negative cases & guardrail checks
-│   └── run_evals.py         # Automated RAG + security evaluation runner & metrics report
+│   ├── golden_set.json      # 28 test cases across 4 buckets
+│   ├── run_evals.py         # Automated evaluation runner & metrics reporter
+│   └── eval_report.json     # Saved baseline metrics report
+├── ui.py                    # Streamlit demo frontend (env + st.secrets support)
+├── Dockerfile               # Lightweight python:3.11-slim backend image (${PORT:-8000})
+├── docker-compose.yml       # Orchestrates `backend` (:8000) + `frontend` (:8501) services
+├── render.yaml              # Render free-tier Docker web service blueprint
+├── .dockerignore
 ├── requirements.txt
 ├── .env.example
 └── README.md
 ```
 
-## Quickstart
+<details>
+<summary>API Usage & Configuration Reference</summary>
 
-> **Python Version Note:** Modern `chromadb` (`>=0.6`) depends on `onnxruntime`, which provides prebuilt wheels for **Python 3.11–3.14** (not yet Python 3.15). Create your virtual environment with Python 3.12 or 3.13 (for example, `uv venv --python 3.13 venv`).
-
-### 1. Create a virtual environment and install dependencies
-
-```bash
-uv venv --python 3.13 venv
-# Linux/macOS:
-source venv/bin/activate
-# Windows PowerShell:
-.\venv\Scripts\Activate.ps1
-
-pip install -r requirements.txt
-```
-
-### 2. Configure environment variables
+### API Examples
 
 ```bash
-cp .env.example .env
-```
-
-Optional: set `OPENAI_API_KEY` in `.env` to enable OpenAI chat completions for `/query`. When left blank, `generator.py` uses a deterministic extractive fallback that preserves strict `[1]`, `[2]` inline citations.
-
-### 3. Run the FastAPI server
-
-```bash
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
-```
-
-Interactive Swagger docs are available at `http://localhost:8000/docs`.
-
-## API Usage
-
-### 1. Health Check (`GET /health`)
-
-```bash
-curl http://localhost:8000/health
-```
-
-### 2. Ingest Documents (`POST /ingest`)
-
-Upload PDF or Markdown files with `department` and comma-separated `allowed_roles` form fields. Processed chunks are upserted by `source_file` into `data/processed_chunks.json`.
-
-```bash
-# HR Policy (accessible to all roles)
-curl -X POST http://localhost:8000/ingest \
-  -F "file=@data/raw/hr_leave_policy.pdf" \
-  -F "department=hr" \
-  -F "allowed_roles=all"
-
-# Engineering Runbook (restricted to engineering & admin)
+# 1. Ingest documents (optional; sample corpus is pre-chunked in data/processed_chunks.json)
 curl -X POST http://localhost:8000/ingest \
   -F "file=@data/raw/engineering_runbook.md" \
   -F "department=engineering" \
   -F "allowed_roles=engineering,admin"
 
-# Finance Q4 Budget (restricted to finance & admin)
-curl -X POST http://localhost:8000/ingest \
-  -F "file=@data/raw/finance_q4_budget.pdf" \
-  -F "department=finance" \
-  -F "allowed_roles=finance,admin"
-```
-
-### 3. Build Hybrid Indexes (`POST /index`)
-
-Load `data/processed_chunks.json` into both `BM25Okapi` and `ChromaDB` (`data/chroma_db`):
-
-```bash
+# 2. Rebuild hybrid indexes
 curl -X POST http://localhost:8000/index
-```
 
-### 4. Query with RBAC & Citations (`POST /query`)
-
-```bash
-# Engineering role can retrieve engineering runbook + universal HR policy
+# 3. Query with RBAC + guardrails
 curl -X POST http://localhost:8000/query \
   -H "Content-Type: application/json" \
-  -d '{
-    "question": "How do we perform an emergency Kubernetes rollback?",
-    "user_role": "engineering",
-    "top_k": 4
-  }'
+  -d '{"question": "How do we perform an emergency kubectl rollout undo?", "user_role": "engineering", "top_k": 4}'
 
-# Finance role can retrieve Q4 budget details with page citations
-curl -X POST http://localhost:8000/query \
-  -H "Content-Type: application/json" \
-  -d '{
-    "question": "What is the total Q4 operating budget and CapEx approval threshold?",
-    "user_role": "finance",
-    "top_k": 4
-  }'
-```
-
-Example `QueryResponse`:
-
-```json
-{
-  "answer": "...",
-  "citations": [
-    {
-      "chunk_id": "finance-q4-budget-3eafd182-chunk-0000",
-      "source_file": "finance_q4_budget.pdf",
-      "page_number": 1,
-      "score": 0.032787
-    }
-  ]
-}
-```
-
-### Inspect Stored Chunks (`GET /chunks`)
-
-```bash
-curl "http://localhost:8000/chunks?role=engineering"
-```
-
-### Run Automated Evaluations (`evals/run_evals.py`)
-
-Run the 28-case evaluation suite (covering HR, Engineering, Finance, Legal, cross-role RBAC isolation, prompt-injection blocking, and PII redaction):
-
-```bash
+# 4. Run automated evals
 python evals/run_evals.py
-# Saves metrics and per-case results to evals/eval_report.json
-# Or evaluate a running server:
-python evals/run_evals.py --base-url http://127.0.0.1:8000
 ```
 
-## Configuration
+### Environment Variables
 
 | Variable | Default | Description |
 | --- | --- | --- |
 | `APP_NAME` | `Enterprise RAG Engine` | FastAPI application title |
-| `APP_ENV` | `development` | Environment label |
-| `APP_HOST` | `0.0.0.0` | Server bind host |
-| `APP_PORT` | `8000` | Server bind port |
-| `LOG_LEVEL` | `INFO` | Application logging level |
-| `RAW_DATA_DIR` | `data/raw` | Directory holding sample raw files |
-| `PROCESSED_CHUNKS_FILE` | `data/processed_chunks.json` | JSON output path for processed chunks |
-| `CHROMA_PERSIST_DIR` | `data/chroma_db` | Persistent ChromaDB storage directory |
-| `CHROMA_COLLECTION_NAME` | `enterprise_chunks` | ChromaDB collection name |
-| `EMBEDDING_PROVIDER` | `default` | `default` (local `all-MiniLM-L6-v2` ONNX) or `openai` |
-| `EMBEDDING_MODEL` | `text-embedding-3-small` | OpenAI embedding model when `EMBEDDING_PROVIDER=openai` |
-| `RRF_CANDIDATE_K` | `10` | Top permitted chunks fetched per leg (BM25 and ChromaDB) |
-| `RRF_K` | `60` | Reciprocal Rank Fusion constant (`1/(k+rank_bm25) + 1/(k+rank_vec)`) |
-| `CHUNK_SIZE` | `700` | Sliding-window target maximum characters per chunk |
-| `CHUNK_OVERLAP` | `120` | Character overlap between consecutive chunks |
-| `MAX_FILE_SIZE_MB` | `25` | Maximum allowed upload size in MB |
+| `APP_HOST` / `APP_PORT` | `0.0.0.0` / `8000` | Backend bind host and port |
+| `API_URL` | `http://localhost:8000` | Backend URL read by `ui.py` (env or `st.secrets`) |
+| `PROCESSED_CHUNKS_FILE` | `data/processed_chunks.json` | JSON store for parsed chunks |
+| `CHROMA_PERSIST_DIR` | `data/chroma_db` | Persistent ChromaDB directory |
+| `EMBEDDING_PROVIDER` | `default` | `default` (`all-MiniLM-L6-v2` ONNX) or `openai` |
+| `RRF_CANDIDATE_K` / `RRF_K` | `10` / `60` | Candidates per leg and RRF constant |
+| `CHUNK_SIZE` / `CHUNK_OVERLAP` | `700` / `120` | Sliding-window character chunk settings |
+| `OPENAI_API_KEY` | *(empty)* | Optional OpenAI key (uses local cited fallback when empty) |
+| `LLM_MODEL` | `gpt-4o-mini` | Chat model used when `OPENAI_API_KEY` is set |
+
+</details>

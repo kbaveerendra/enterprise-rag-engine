@@ -132,17 +132,28 @@ class HybridRetriever:
         self._hydrate_bm25_if_ready()
 
     def _hydrate_bm25_if_ready(self) -> None:
-        """Load persisted chunks into BM25 on startup when Chroma already has data."""
-        if self._collection.count() == 0 or not self.chunks_json_path.exists():
-            return
+        """Hydrate BM25 on startup, or auto-build BM25 + ChromaDB if vectors are missing/stale."""
         chunks = load_chunks_from_json(self.chunks_json_path)
-        if chunks:
-            self._build_bm25(chunks)
+        if not chunks:
+            return
+
+        chroma_count = self._collection.count()
+        if chroma_count == 0 or chroma_count != len(chunks):
             logger.info(
-                "Hydrated BM25 index with %d chunks alongside %d Chroma vectors.",
+                "ChromaDB collection '%s' has %d vectors for %d persisted chunks; auto-building indexes.",
+                self.collection_name,
+                chroma_count,
                 len(chunks),
-                self._collection.count(),
             )
+            self.index_chunks(chunks)
+            return
+
+        self._build_bm25(chunks)
+        logger.info(
+            "Hydrated BM25 index with %d chunks alongside %d Chroma vectors.",
+            len(chunks),
+            chroma_count,
+        )
 
     def _build_bm25(self, chunks: list[DocumentChunk]) -> None:
         self._chunks = list(chunks)

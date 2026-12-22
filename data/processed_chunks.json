@@ -196,5 +196,152 @@
       "admin"
     ],
     "text": "or observability gaps, and assigned remediation owners with due dates.\n\n## 4. Disaster Recovery and Backup Verification\n\nPostgreSQL metadata snapshots run every 15 minutes via WAL archiving to cross-region encrypted S3 buckets (`us-west-2`), with an RPO of <= 5 minutes and RTO of <= 30 minutes. Automated restore drills run on the first Tuesday of every month in staging, validating document counts, SHA-256 checksums, and RBAC `allowed_roles` integrity."
+  },
+  {
+    "chunk_id": "finance-q4-budget-3eafd182-chunk-0000",
+    "source_file": "finance_q4_budget.pdf",
+    "page_number": 1,
+    "department": "finance",
+    "allowed_roles": [
+      "finance",
+      "admin"
+    ],
+    "text": "FY2026 Q4 OPERATING BUDGET AND CAPITAL ALLOCATION PLAN\nDoc ID: FIN-BUD-2026-Q4 | Department: finance | Allowed Roles: finance, admin | Confidential\n1. Executive Financial Summary\nThis financial planning report details Q4 FY2026 operating expenditure (OpEx) envelopes, capital\nexpenditure (CapEx) hardware and AI compute commitments, cloud unit-cost variances, and vendor\napproval thresholds. Access is strictly limited to Finance and Admin RBAC roles.\n- Total Q4 Operating Budget stands at $18.40M, representing a 4.2% quarter-over-quarter\nincrease driven primarily by GPU inference capacity expansion and enterprise customer\nonboarding."
+  },
+  {
+    "chunk_id": "finance-q4-budget-3eafd182-chunk-0001",
+    "source_file": "finance_q4_budget.pdf",
+    "page_number": 1,
+    "department": "finance",
+    "allowed_roles": [
+      "finance",
+      "admin"
+    ],
+    "text": "quarter-over-quarter\nincrease driven primarily by GPU inference capacity expansion and enterprise customer\nonboarding.\n- Target Gross Margin for Q4 is 78.5%, with cloud hosting and LLM token costs capped below\n11.8% of recognized ARR.\n- Unspent Q3 departmental travel and event budgets do not roll over automatically into Q4\ndiscretionary pools without FP&A written reallocation.\n2. Departmental Q4 Budget Allocation\nThe table below breaks down approved Q4 spend across major cost centers, comparing Q4 plan\nagainst Q3 actuals and highlighting headcount and non-headcount allocations.\nCost Center\nQ3 Actual\nQ4 Budget\nPayroll\nNon-Payroll\nQoQ Delta\nEngineering & AI\n$6.45M\n$7.10M\n$4.65M\n$2.45M\n+10.1%"
+  },
+  {
+    "chunk_id": "finance-q4-budget-3eafd182-chunk-0002",
+    "source_file": "finance_q4_budget.pdf",
+    "page_number": 1,
+    "department": "finance",
+    "allowed_roles": [
+      "finance",
+      "admin"
+    ],
+    "text": "Cost Center\nQ3 Actual\nQ4 Budget\nPayroll\nNon-Payroll\nQoQ Delta\nEngineering & AI\n$6.45M\n$7.10M\n$4.65M\n$2.45M\n+10.1%\nCloud & Infra\n$2.80M\n$3.15M\n$0.95M\n$2.20M\n+12.5%\nSales & GTM\n$4.20M\n$4.35M\n$3.10M\n$1.25M\n+3.6%\nPeople & HR\n$1.55M\n$1.60M\n$1.05M\n$0.55M\n+3.2%\nFinance & Legal\n$1.35M\n$1.40M\n$0.98M\n$0.42M\n+3.7%\nExec & Facilities\n$0.78M\n$0.80M\n$0.42M\n$0.38M\n+2.6%\nTOTAL Q4 PLAN\n$17.13M\n$18.40M\n$11.15M\n$7.25M\n+7.4%\n2.1 Cloud Compute and LLM Inference Cost Controls\n- GPU Reservation Policy: 70% of baseline vector-indexing and embedding workloads must\nexecute on 1-year reserved instances; spot/on-demand overflow requires weekly FinOps\nreview."
+  },
+  {
+    "chunk_id": "finance-q4-budget-3eafd182-chunk-0003",
+    "source_file": "finance_q4_budget.pdf",
+    "page_number": 1,
+    "department": "finance",
+    "allowed_roles": [
+      "finance",
+      "admin"
+    ],
+    "text": "embedding workloads must\nexecute on 1-year reserved instances; spot/on-demand overflow requires weekly FinOps\nreview.\n- Token Budget Guardrails: Automated rate alerts trigger at 75% and 90% of monthly\nexternal model API ceilings ($420K/month Q4 cap).\n- Storage Lifecycle: Raw ingestion blobs older than 90 days transition automatically to\nGlacier Instant Retrieval to save an estimated $38K/quarter.\n3. Capital Expenditure (CapEx) and Procurement Controls\nCapitalized software, security compliance tooling, and multi-year vendor commitments follow\ntiered approval thresholds enforced inside Coupa prior to PO issuance.\nContract ACV\nBudget Owner\nFinance Sign-Off\nSecurity / Legal\nSLA Window"
+  },
+  {
+    "chunk_id": "finance-q4-budget-3eafd182-chunk-0004",
+    "source_file": "finance_q4_budget.pdf",
+    "page_number": 1,
+    "department": "finance",
+    "allowed_roles": [
+      "finance",
+      "admin"
+    ],
+    "text": "enforced inside Coupa prior to PO issuance.\nContract ACV\nBudget Owner\nFinance Sign-Off\nSecurity / Legal\nSLA Window\nUp to $5,000\nCost Center Mgr\nAuto-check vs cap\nStandard terms\n2 business days\n$5,001 - $25,000\nDepartment VP\nFP&A Partner\nDPA check\n4 business days\n$25,001 - $100,000\nExec Sponsor\nVP Finance + CFO\nSOC 2 + Legal\n7 business days\nAbove $100,000\nExecutive Comm.\nCFO + Board Audit\nFull RFP + InfoSec\n15 business days\nAcme Enterprise Finance | Department: finance | Allowed Roles: finance, admin | Page 1 of 2"
+  },
+  {
+    "chunk_id": "finance-q4-budget-3eafd182-chunk-0005",
+    "source_file": "finance_q4_budget.pdf",
+    "page_number": 2,
+    "department": "finance",
+    "allowed_roles": [
+      "finance",
+      "admin"
+    ],
+    "text": "3.1 Variance Reporting and Year-End Close Schedule\n- Monthly Variance Reviews: Any cost center exceeding monthly budget by >5% or $25,000\nmust submit a root-cause memo to FP&A by the 5th business day of the following month.\n- Q4 Purchase Order Freeze: Non-emergency SaaS and hardware POs for FY2026 close on\nDecember 11 at 5:00 PM ET; invoices received after December 23 require accrual sign-off.\n- Expense Substantiation: All employee T&E reimbursements for Q4 must be submitted in\nNavan by January 6, 2027 to be booked in FY2026 accruals.\n4. Treasury, FX Hedging, and Q4 Close Milestones\nCorporate Treasury maintains 90-day cash flow buffers across primary operating accounts and"
+  },
+  {
+    "chunk_id": "finance-q4-budget-3eafd182-chunk-0006",
+    "source_file": "finance_q4_budget.pdf",
+    "page_number": 2,
+    "department": "finance",
+    "allowed_roles": [
+      "finance",
+      "admin"
+    ],
+    "text": "and Q4 Close Milestones\nCorporate Treasury maintains 90-day cash flow buffers across primary operating accounts and\nexecutes rolling FX forwards covering 65% of EUR and GBP payroll obligations. External auditors\nwill begin FY2026 SOX and revenue-recognition sampling on January 18, 2027.\nClose Milestone\nTarget Date\nOwner\nDeliverable\nAudit Gate\nPO Cutoff Freeze\nDec 11, 2026\nProcurement\nClosed Coupa queue\nVP Finance\nAccrual Submission\nJan 4, 2027\nDept VPs\nUnbilled vendor est.\nFP&A Lead\nT&E Navan Cutoff\nJan 6, 2027\nAll Staff\nQ4 receipts settled\nController\nPreliminary P&L\nJan 12, 2027\nAccounting\nDraft Q4 statements\nCFO Review\nSOX Audit Kickoff\nJan 18, 2027\nInternal Audit\nControl evidence pack"
+  },
+  {
+    "chunk_id": "finance-q4-budget-3eafd182-chunk-0007",
+    "source_file": "finance_q4_budget.pdf",
+    "page_number": 2,
+    "department": "finance",
+    "allowed_roles": [
+      "finance",
+      "admin"
+    ],
+    "text": "12, 2027\nAccounting\nDraft Q4 statements\nCFO Review\nSOX Audit Kickoff\nJan 18, 2027\nInternal Audit\nControl evidence pack\nAudit Comm.\n5. Q4 Headcount Hiring Gates and Risk Reserves\nUnfilled requisitions open as of November 15 require CFO re-authorization if target start dates\nslip into FY2027 Q1. Finance retains a $650K unallocated contingency reserve strictly for\ncritical security remediation, customer SLA credits, or unplanned GPU burst capacity.\n- Backfill Policy: Approved backfill roles maintain existing cost-center bands without\nincremental FP&A review.\n- Travel Moratorium: Non-revenue-generating internal offsites are deferred during the"
+  },
+  {
+    "chunk_id": "finance-q4-budget-3eafd182-chunk-0008",
+    "source_file": "finance_q4_budget.pdf",
+    "page_number": 2,
+    "department": "finance",
+    "allowed_roles": [
+      "finance",
+      "admin"
+    ],
+    "text": "without\nincremental FP&A review.\n- Travel Moratorium: Non-revenue-generating internal offsites are deferred during the\nfinal 3 weeks of December to preserve Q4 OpEx margins.\n- Board Package Delivery: Final Q4 variance deck and FY2027 operating plan are due to the\nAudit & Finance Committee on January 22, 2027.\nAcme Enterprise Finance | Department: finance | Allowed Roles: finance, admin | Page 2 of 2"
+  },
+  {
+    "chunk_id": "legal-compliance-and-audit-polic-86a83296-chunk-0000",
+    "source_file": "legal_compliance_and_audit_policy.md",
+    "page_number": null,
+    "department": "legal",
+    "allowed_roles": [
+      "legal",
+      "security",
+      "admin"
+    ],
+    "text": "# Information Security, Data Classification, and Compliance Policy\n\nThis policy defines enterprise data classification tiers, encryption standards, audit retention schedules, and statutory breach notification obligations across all Acme Enterprise systems.\n\n## 1. Data Classification Matrix\n\n| Tier | Label | Examples | Required Controls | Permitted Roles |\n| --- | --- | --- | --- | --- |\n| Tier 1 | Public | Marketing copy, open-source docs | Integrity checksum | `all` |\n| Tier 2 | Internal | HR leave policy, office guides | SSO auth, TLS 1.3 | `all` authenticated |\n| Tier 3 | Restricted | Architecture runbooks, Q4 budgets | Department RBAC + audit logs | Named department + `admin` |"
+  },
+  {
+    "chunk_id": "legal-compliance-and-audit-polic-86a83296-chunk-0001",
+    "source_file": "legal_compliance_and_audit_policy.md",
+    "page_number": null,
+    "department": "legal",
+    "allowed_roles": [
+      "legal",
+      "security",
+      "admin"
+    ],
+    "text": "| Tier 3 | Restricted | Architecture runbooks, Q4 budgets | Department RBAC + audit logs | Named department + `admin` |\n| Tier 4 | Confidential | M&A memos, PII datasets, audit findings | Hardware MFA + field encryption | `legal`, `security`, `admin` |\n\n## 2. Retention and Audit Logging Requirements\n\n- All document ingestion, permission updates, and chunk retrieval queries must emit immutable JSON audit records containing `actor_id`, `roles`, `document_id`, and `timestamp`.\n- Audit logs are retained for 7 years in write-once object storage to satisfy SOC 2 Type II and ISO 27001 controls."
+  },
+  {
+    "chunk_id": "legal-compliance-and-audit-polic-86a83296-chunk-0002",
+    "source_file": "legal_compliance_and_audit_policy.md",
+    "page_number": null,
+    "department": "legal",
+    "allowed_roles": [
+      "legal",
+      "security",
+      "admin"
+    ],
+    "text": "- Audit logs are retained for 7 years in write-once object storage to satisfy SOC 2 Type II and ISO 27001 controls.\n- Customer PII discovered during document ingestion must be flagged for redaction or isolated inside Tier 4 access-controlled indexes within 24 hours.\n\n## 3. Regulatory Breach Notification SLAs\n\nIn the event of confirmed unauthorized disclosure of personal or regulated financial data, Legal Counsel and the CISO must coordinate notifications within statutory windows:"
+  },
+  {
+    "chunk_id": "legal-compliance-and-audit-polic-86a83296-chunk-0003",
+    "source_file": "legal_compliance_and_audit_policy.md",
+    "page_number": null,
+    "department": "legal",
+    "allowed_roles": [
+      "legal",
+      "security",
+      "admin"
+    ],
+    "text": "personal or regulated financial data, Legal Counsel and the CISO must coordinate notifications within statutory windows:\n\n- **GDPR (EU Supervisory Authorities):** Initial notification within 72 hours of becoming aware of a personal data breach.\n- **SEC Form 8-K (Material Cybersecurity Incidents):** Filing determination within 4 business days of materiality assessment.\n- **Enterprise Customer Notification:** Written customer security advisory issued within 24 hours of confirmed tenant impact."
   }
 ]
